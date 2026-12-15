@@ -93,6 +93,8 @@ footer{background:rgba(5,19,13,.8);border-top:2px solid #806a3e;box-shadow:0 -6p
     <div class="card"><h3>Player Profile</h3><p>Set a display name and claim one local demo credit every 24 hours.</p><button class="btn" data-go="profile">Open profile</button></div>
     <div class="card"><img class="feature-image" src="https://d16qp92u5x17m8.cloudfront.net/27402.png2mtg1782392655.png?quality=80&amp;type=jpg&amp;width=1200" alt="HERO x HERO Wendigo-themed promotional artwork"><h3>Mechaman Scanner</h3><p>Read update notes and see what is still unknown about opening Soul Blocks.</p><button class="btn" data-go="scanner">View scan report</button></div>
   </div>
+  <div class="section-head"><div><h2>Latest developer posts</h2><p>Recent titles from the public developer-post feed.</p></div><button class="btn" data-go="scanner">Open full scanner</button></div>
+  <div class="grid" id="homeRecentPosts"><div class="card"><p class="small">Loading recent developer posts…</p></div></div>
 </section>
 <section id="heroes" class="view">
   <div class="section-head"><div><div class="kicker">Database</div><h2>Hero Directory</h2><p>This partial list mixes developer-announced entries with clearly labeled community-reported forms and character types. It is not a complete verified roster.</p></div><input id="heroSearch" class="search" placeholder="Search Heroes…" aria-label="Search Heroes"></div>
@@ -205,6 +207,19 @@ async function loadAutomaticFeed(){
   const response=await fetch("./scanner-feed.json",{cache:"no-store"});
   if(!response.ok)throw new Error("feed not ready");
   const feed=await response.json();
+  const homeRoot=$("homeRecentPosts");
+  homeRoot.replaceChildren();
+  (Array.isArray(feed.recent_posts)?feed.recent_posts.slice(0,3):[]).forEach(post=>{
+   const card=document.createElement("div");card.className="card";
+   const title=document.createElement("h3");title.textContent=post.title||"Developer update";
+   const label=document.createElement("p");label.className="small";label.textContent="Listed in the latest developer-post scan.";
+   const link=document.createElement("a");
+   let homeUrl="https://queststoredb.com/game/hero-x-hero-25431670133092051/posts";
+   try{const candidate=new URL(post.url||homeUrl);if(candidate.protocol==="https:"&&["queststoredb.com","www.oculus.com","oculus.com","meta.com","www.meta.com"].includes(candidate.hostname))homeUrl=candidate.href;}catch(e){}
+   link.href=homeUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open post ↗";
+   card.append(title,label,link);homeRoot.append(card);
+  });
+  if(!homeRoot.children.length){const empty=document.createElement("div");empty.className="card";empty.textContent="No recent posts are available in the saved feed.";homeRoot.append(empty);}
   root.replaceChildren();
   const fresh=Array.isArray(feed.new_posts)?feed.new_posts:[];
   const posts=fresh.length?fresh:(Array.isArray(feed.recent_posts)?feed.recent_posts.slice(0,8):[]);
