@@ -41,7 +41,7 @@ footer{border-top:1px solid var(--line);padding:23px 18px;text-align:center;colo
 <main>
 <section id="home" class="view active">
   <div class="hero"><div><div class="kicker">Your community companion</div><h1>HERO x HERO HUB</h1><p class="lead">Explore Hero announcements, check what is known about Soul Blocks, compare trade values, and try the local trading-board demo.</p><div class="actions"><button class="btn primary" data-go="heroes">Explore Heroes</button><button class="btn" data-go="calculator">Calculate a Trade</button></div></div><div class="hero-art"><b>🦸</b><strong>Collect. Compare. Trade.</strong><p class="small">Built for HERO x HERO players</p></div></div>
-  <div class="stats"><div class="stat"><b>7</b><span>Named Hero / Soul announcements</span></div><div class="stat"><b>2</b><span>Community-reported special-block estimates</span></div><div class="stat"><b>?</b><span>Official block odds not confirmed</span></div></div>
+  <div class="stats"><div class="stat"><b>30+</b><span>Unique Hero Souls stated on the <a href="https://www.meta.com/experiences/hero-x-hero/25431670133092051/" target="_blank" rel="noopener">Meta game page</a></span></div><div class="stat"><b>2</b><span>Community-reported special-block estimates</span></div><div class="stat"><b id="homeCollectionCount">0 / 11</b><span>Tracked names collected in this browser</span></div></div>
   <div class="notice blue"><strong>Data honesty:</strong> public update posts confirm announcements, but not a complete official roster, fixed rarities, or verified block odds. Unknown information stays marked unknown.</div>
   <div class="section-head"><div><h2>Hub features</h2><p>Choose a section to get started.</p></div></div>
   <div class="grid">
@@ -56,6 +56,7 @@ footer{border-top:1px solid var(--line);padding:23px 18px;text-align:center;colo
 <section id="heroes" class="view">
   <div class="section-head"><div><div class="kicker">Database</div><h2>Hero Directory</h2><p>These names appear in the developer update index; this is not a complete verified roster.</p></div><input id="heroSearch" class="search" placeholder="Search Heroes…" aria-label="Search Heroes"></div>
   <div class="notice"><strong>Rarity:</strong> left unverified rather than guessed. This project treats rarities as fixed and does not track rarity changes. An announcement alone does not confirm that a Hero can be obtained by opening a Soul Block.</div>
+  <div class="notice blue"><strong>Collection tracker:</strong> mark the characters you have collected. Your progress is saved only in this browser. <strong id="collectionCount">0 / 11 collected</strong>.</div>
   <div id="heroList"></div>
 </section>
 <section id="blocks" class="view">
@@ -115,15 +116,19 @@ footer{border-top:1px solid var(--line);padding:23px 18px;text-align:center;colo
 "use strict";
 const KEY="hxh_hub_demo_v3";
 const heroes=[
-{name:"Webrunner",date:"July 31, 2026",post:"Webrunner Swings Into the City"},
-{name:"Wendigo Mechaman",date:"August 7, 2026",post:"Wendigo Mechaman is Here"},
-{name:"Sandman Souls",date:"September 4, 2026",post:"New Sandman Souls & More"},
-{name:"Sorcerer",date:"September 11, 2026",post:"Sorcerer Has Arrived"},
-{name:"Lavahead",date:"September 30, 2026",post:"Lavahead Awaits; new Souls later announced November 26"},
-{name:"Vessel",date:"October 23, 2026",post:"Vessel Has Arrived"},
-{name:"Thunderlord",date:"December 11, 2026",post:"Thunderlord Descends"}
+{name:"Webrunner",date:"July 31, 2026",post:"Webrunner Swings Into the City",sourceType:"Developer announcement",url:"https://queststoredb.com/game/hero-x-hero-25431670133092051/posts",group:"Hero"},
+{name:"Wendigo Mechaman",date:"August 7, 2026",post:"Wendigo Mechaman is Here",sourceType:"Developer announcement",url:"https://queststoredb.com/game/hero-x-hero-25431670133092051/posts",group:"Hero"},
+{name:"Sandman Souls",date:"September 4, 2026",post:"New Sandman Souls & More",sourceType:"Developer announcement",url:"https://queststoredb.com/game/hero-x-hero-25431670133092051/posts",group:"Soul / form"},
+{name:"Sorcerer",date:"September 11, 2026",post:"Sorcerer Has Arrived",sourceType:"Developer announcement",url:"https://queststoredb.com/game/hero-x-hero-25431670133092051/posts",group:"Hero"},
+{name:"Lavahead",date:"September 30, 2026",post:"Lavahead Awaits; new Souls later announced November 26",sourceType:"Developer announcement",url:"https://queststoredb.com/game/hero-x-hero-25431670133092051/posts",group:"Hero / Souls"},
+{name:"Vessel",date:"October 23, 2026",post:"Vessel Has Arrived",sourceType:"Developer announcement",url:"https://queststoredb.com/game/hero-x-hero-25431670133092051/posts",group:"Hero"},
+{name:"Thunderlord",date:"December 11, 2026",post:"Thunderlord Descends",sourceType:"Developer announcement",url:"https://queststoredb.com/game/hero-x-hero-25431670133092051/posts",group:"Hero"},
+{name:"Fighter",date:"August 31, 2026",post:"Appears in a community character-unlock guide",sourceType:"Community guide",url:"https://www.youtube.com/watch?v=1DvA2ODOWu8",group:"Character type"},
+{name:"Slayer",date:"August 31, 2026",post:"Appears in a community character-unlock guide",sourceType:"Community guide",url:"https://www.youtube.com/watch?v=1DvA2ODOWu8",group:"Character type"},
+{name:"Mechaman",date:"August 31, 2026",post:"Appears in a community character-unlock guide",sourceType:"Community guide",url:"https://www.youtube.com/watch?v=1DvA2ODOWu8",group:"Character type"},
+{name:"Werebeast",date:"August 31, 2026",post:"Appears in a community character-unlock guide",sourceType:"Community guide",url:"https://www.youtube.com/watch?v=1DvA2ODOWu8",group:"Character type"}
 ];
-let state={name:"Player",guestId:"",metaUsername:"",useMetaUsername:false,credits:0,nextCreditAt:0,listings:[],revealed:[]};
+let state={name:"Player",guestId:"",metaUsername:"",useMetaUsername:false,credits:0,nextCreditAt:0,listings:[],revealed:[],ownedHeroes:[]};
 function makeGuestId(){
  const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
  const bytes=new Uint8Array(8);
@@ -133,7 +138,7 @@ function makeGuestId(){
  return "HXH-"+code.slice(0,4)+"-"+code.slice(4);
 }
 const $=id=>document.getElementById(id);
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&typeof x==="object"){state.name=typeof x.name==="string"?x.name:"Player";state.guestId=typeof x.guestId==="string"?x.guestId:"";state.metaUsername=typeof x.metaUsername==="string"?x.metaUsername:"";state.useMetaUsername=x.useMetaUsername===true;state.credits=Math.max(0,Math.floor(Number(x.credits)||0));state.nextCreditAt=Number(x.nextCreditAt)||0;state.listings=Array.isArray(x.listings)?x.listings:[];state.revealed=Array.isArray(x.revealed)?x.revealed:[];}}catch(e){console.warn("Local demo data could not be read",e);}if(!state.guestId)state.guestId=makeGuestId();save();}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&typeof x==="object"){state.name=typeof x.name==="string"?x.name:"Player";state.guestId=typeof x.guestId==="string"?x.guestId:"";state.metaUsername=typeof x.metaUsername==="string"?x.metaUsername:"";state.useMetaUsername=x.useMetaUsername===true;state.credits=Math.max(0,Math.floor(Number(x.credits)||0));state.nextCreditAt=Number(x.nextCreditAt)||0;state.listings=Array.isArray(x.listings)?x.listings:[];state.revealed=Array.isArray(x.revealed)?x.revealed:[];state.ownedHeroes=Array.isArray(x.ownedHeroes)?x.ownedHeroes:[];}}catch(e){console.warn("Local demo data could not be read",e);}if(!state.guestId)state.guestId=makeGuestId();save();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.warn("Local demo data could not be saved",e);}}
 function show(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll("nav button[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));if(name==="profile")renderProfile();if(name==="trading")renderListings();window.scrollTo({top:0,behavior:"smooth"});}
 document.querySelectorAll("nav button[data-view]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
@@ -164,7 +169,32 @@ async function loadAutomaticFeed(){
   root.replaceChildren();const msg=document.createElement("p");msg.className="small";msg.textContent="Automatic feed has not completed its first scan yet. The manual report below is still available.";root.append(msg);
  }
 }
-function renderHeroes(){const q=$("heroSearch").value.toLowerCase();const root=$("heroList");root.replaceChildren();const found=heroes.filter(h=>h.name.toLowerCase().includes(q));if(!found.length){const d=document.createElement("div");d.className="empty";d.textContent="No matching Heroes found.";root.append(d);return;}found.forEach(h=>{const row=document.createElement("div");row.className="item";const left=document.createElement("div");const title=document.createElement("h3");title.textContent=h.name;const p=document.createElement("p");p.textContent=h.post+" · "+h.date;const p2=document.createElement("p");p2.textContent="Soul Block source: not confirmed by the update index.";left.append(title,p,p2);const right=document.createElement("div");right.className="right";const tag=document.createElement("span");tag.className="tag unknown";tag.textContent="RARITY UNVERIFIED";right.append(tag);row.append(left,right);root.append(row);});}
+function renderHeroes(){
+ const q=$("heroSearch").value.toLowerCase();
+ const root=$("heroList");root.replaceChildren();
+ const found=heroes.filter(h=>h.name.toLowerCase().includes(q));
+ if(!found.length){const d=document.createElement("div");d.className="empty";d.textContent="No matching names found.";root.append(d);}
+ found.forEach(h=>{
+  const row=document.createElement("div");row.className="item";
+  const left=document.createElement("div");
+  const title=document.createElement("h3");title.textContent=h.name;
+  const p=document.createElement("p");p.textContent=h.post+" · "+h.date+" · "+h.group;
+  const source=document.createElement("a");source.href=h.url;source.target="_blank";source.rel="noopener";source.textContent=h.sourceType+" ↗";
+  const p2=document.createElement("p");p2.append(source);
+  const status=document.createElement("p");status.className="small";status.textContent="Rarity: not verified here · Soul Block source: not confirmed by this listing.";
+  left.append(title,p,p2,status);
+  const right=document.createElement("div");right.className="right";
+  const tag=document.createElement("span");tag.className="tag "+(h.sourceType==="Developer announcement"?"official":"community");tag.textContent=h.sourceType==="Developer announcement"?"DEVELOPER POST":"COMMUNITY REFERENCE";
+  const owned=document.createElement("button");owned.className="btn";owned.style.display="block";owned.style.marginTop="9px";
+  const isOwned=state.ownedHeroes.includes(h.name);owned.textContent=isOwned?"✓ Collected":"Mark collected";if(isOwned)owned.classList.add("primary");
+  owned.addEventListener("click",()=>{if(state.ownedHeroes.includes(h.name))state.ownedHeroes=state.ownedHeroes.filter(x=>x!==h.name);else state.ownedHeroes.push(h.name);save();renderHeroes();});
+  right.append(tag,owned);row.append(left,right);root.append(row);
+ });
+ const count=state.ownedHeroes.filter(name=>heroes.some(h=>h.name===name)).length;
+ $("collectionCount").textContent=count+" / "+heroes.length+" collected";
+ $("homeCollectionCount").textContent=count+" / "+heroes.length;
+}
+
 $("heroSearch").addEventListener("input",renderHeroes);
 function activePlayerId(){return state.useMetaUsername&&state.metaUsername?"@"+state.metaUsername:state.guestId;}
 function format(ms){let s=Math.ceil(ms/1000);const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;return h+"h "+m+"m "+s+"s";}
