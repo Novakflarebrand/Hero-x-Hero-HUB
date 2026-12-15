@@ -95,7 +95,7 @@ footer{background:rgba(5,19,13,.8);border-top:2px solid #806a3e;box-shadow:0 -6p
   </div>
 </section>
 <section id="heroes" class="view">
-  <div class="section-head"><div><div class="kicker">Database</div><h2>Hero Directory</h2><p>These names appear in the developer update index; this is not a complete verified roster.</p></div><input id="heroSearch" class="search" placeholder="Search Heroes…" aria-label="Search Heroes"></div>
+  <div class="section-head"><div><div class="kicker">Database</div><h2>Hero Directory</h2><p>This partial list mixes developer-announced entries with clearly labeled community-reported forms and character types. It is not a complete verified roster.</p></div><input id="heroSearch" class="search" placeholder="Search Heroes…" aria-label="Search Heroes"></div>
   <div class="notice"><strong>Rarity:</strong> left unverified rather than guessed. This project treats rarities as fixed and does not track rarity changes. An announcement alone does not confirm that a Hero can be obtained by opening a Soul Block.</div>
   <div class="notice blue"><strong>Collection tracker:</strong> mark the characters you have collected. Your progress is saved only in this browser. <strong id="collectionCount">0 / 11 collected</strong>.</div>
   <div id="heroList"></div>
@@ -179,10 +179,10 @@ const heroes=[
 {name:"Lavahead",date:"September 30, 2026",post:"Lavahead Awaits; new Souls later announced November 26",sourceType:"Developer announcement",url:"https://www.oculus.com/experiences/quest/developer-post/1632119791748452/",group:"Hero / Souls"},
 {name:"Vessel",date:"October 23, 2026",post:"Vessel Has Arrived",sourceType:"Developer announcement",url:"https://www.oculus.com/experiences/quest/developer-post/1602653137484991/",group:"Hero"},
 {name:"Thunderlord",date:"December 11, 2026",post:"Thunderlord Descends",sourceType:"Developer announcement",url:"https://www.oculus.com/experiences/quest/developer-post/1008484141920973/",group:"Hero"},
-{name:"Fighter",date:"August 31, 2026",post:"Appears in a community character-unlock guide",sourceType:"Community guide",url:"https://www.youtube.com/watch?v=1DvA2ODOWu8",group:"Character type"},
-{name:"Slayer",date:"August 31, 2026",post:"Appears in a community character-unlock guide",sourceType:"Community guide",url:"https://www.youtube.com/watch?v=1DvA2ODOWu8",group:"Character type"},
-{name:"Mechaman",date:"August 31, 2026",post:"Appears in a community character-unlock guide",sourceType:"Community guide",url:"https://www.youtube.com/watch?v=1DvA2ODOWu8",group:"Character type"},
-{name:"Werebeast",date:"August 31, 2026",post:"Appears in a community character-unlock guide",sourceType:"Community guide",url:"https://www.youtube.com/watch?v=1DvA2ODOWu8",group:"Character type"}
+{name:"Fighter",date:"Date not verified",post:"Appears in a community character-unlock guide",sourceType:"Community guide",url:"https://www.youtube.com/watch?v=1DvA2ODOWu8",group:"Character type"},
+{name:"Slayer",date:"Date not verified",post:"Appears in a community character-unlock guide",sourceType:"Community guide",url:"https://www.youtube.com/watch?v=1DvA2ODOWu8",group:"Character type"},
+{name:"Mechaman",date:"Date not verified",post:"Appears in a community character-unlock guide",sourceType:"Community guide",url:"https://www.youtube.com/watch?v=1DvA2ODOWu8",group:"Character type"},
+{name:"Werebeast",date:"Date not verified",post:"Appears in a community character-unlock guide",sourceType:"Community guide",url:"https://www.youtube.com/watch?v=1DvA2ODOWu8",group:"Character type"}
 ];
 let state={name:"Player",guestId:"",metaUsername:"",useMetaUsername:false,credits:0,nextCreditAt:0,listings:[],revealed:[],ownedHeroes:[]};
 function makeGuestId(){
@@ -207,7 +207,7 @@ async function loadAutomaticFeed(){
   const feed=await response.json();
   root.replaceChildren();
   const fresh=Array.isArray(feed.new_posts)?feed.new_posts:[];
-  const posts=fresh.length?fresh:(Array.isArray(feed.recent_posts)?feed.recent_posts.slice(0,5):[]);
+  const posts=fresh.length?fresh:(Array.isArray(feed.recent_posts)?feed.recent_posts.slice(0,8):[]);
   const summary=document.createElement("p");
   summary.className="small";
   summary.textContent=fresh.length
