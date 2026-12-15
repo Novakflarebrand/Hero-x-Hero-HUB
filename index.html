@@ -1,90 +1,135 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d18">
-<title>Hero x Hero Hub</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
-<link rel="shortcut icon" href="assets/favicon.ico">
+
+<!-- MECHAMAN SCANNER -->
+<section class="mechaman-scanner">
+  <div class="scanner-header">
+    <div>
+      <p class="scanner-label">ZAPDOS INTELLIGENCE SYSTEM</p>
+      <h2>🤖 Mechaman Scanner</h2>
+      <p>Tracking new Heroes, Soul Cubes, and hatch information.</p>
+    </div>
+    <span class="scanner-status">● SCAN REPORT</span>
+  </div>
+
+  <div class="scanner-update">
+    <span class="update-type official">DEVELOPER POST</span>
+    <h3>⚡ Thunderlord Descends!</h3>
+    <p><strong>December 11, 2026</strong></p>
+    <p>A new update announcement was posted. Exact Soul Block, hatching method, and drop odds are not confirmed here.</p>
+    <span class="unknown">Hatching details: Unknown</span>
+  </div>
+
+  <div class="scanner-update">
+    <span class="update-type official">DEVELOPER POST</span>
+    <h3>🌋 New Lavahead Souls</h3>
+    <p><strong>November 26, 2026</strong></p>
+    <p>New Lavahead Souls were announced in the Thanksgiving Treasure Hunt update.</p>
+    <span class="unknown">Exact drop odds: Unknown</span>
+  </div>
+
+  <div class="scanner-update">
+    <span class="update-type info">SCANNER RULE</span>
+    <h3>🔍 What Mechaman Tracks</h3>
+    <ul>
+      <li>New Heroes that can be obtained or hatched.</li>
+      <li>New Soul Cubes and Soul Blocks.</li>
+      <li>Confirmed hatching methods.</li>
+      <li>Officially announced drop chances.</li>
+      <li>Community reports, clearly marked as unconfirmed.</li>
+    </ul>
+    <p><strong>Not tracked:</strong> Hero rarity changes.</p>
+  </div>
+
+  <div class="scanner-sources">
+    <h3>📡 Scanner Sources</h3>
+    <a href="https://queststoredb.com/game/hero-x-hero-25431670133092051/posts"
+       target="_blank" rel="noopener">Developer update posts ↗</a>
+    <a href="https://www.meta.com/experiences/hero-x-hero/25431670133092051/"
+       target="_blank" rel="noopener">Official Meta game page ↗</a>
+  </div>
+
+  <p class="scanner-footnote">
+    Last report: December 15, 2026.
+    Unknown odds are never guessed. Community reports are not official confirmation.
+  </p>
+</section>
+
 <style>
-:root{--bg:#080c16;--panel:#111a2b;--panel2:#17243a;--line:#273752;--text:#eef5ff;--muted:#9aabc4;--blue:#368cff;--cyan:#58e0ff;--gold:#ffca55;--green:#57dda0;--red:#ff7185}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#18345b 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:24px}
-header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 0 24px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.04em;font-size:19px}.brand img{width:48px;height:48px;object-fit:contain;background:#080c16;border:1px solid #314663;border-radius:14px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.22em;font-weight:700}
-.credit-pill{border:1px solid #735d2b;background:#302716;color:#ffdc87;padding:9px 14px;border-radius:999px;font-weight:800;white-space:nowrap}
-nav{display:flex;gap:8px;flex-wrap:wrap;padding:18px 0}nav button{background:transparent;color:var(--muted);border:1px solid transparent;padding:10px 14px;border-radius:10px;font-weight:700}nav button.active,nav button:hover{color:white;background:#172640;border-color:#31517b}
-main{min-height:65vh}.hero{padding:32px;border:1px solid #29486e;border-radius:22px;background:linear-gradient(120deg,rgba(28,70,122,.65),rgba(15,24,42,.92)),radial-gradient(circle at 90% 10%,#2869a8,transparent 35%);position:relative;overflow:hidden}
-.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:.2em}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.02;margin:10px 0 12px;max-width:700px}.hero p{color:#c2d3e9;max-width:620px}.hero .runner{position:absolute;right:20px;bottom:-48px;width:230px;opacity:.85;pointer-events:none}
-.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:800;background:linear-gradient(135deg,#4ca3ff,#2766d5);color:white;box-shadow:0 7px 20px #1451a344}.btn.secondary{background:#20324d;border:1px solid #3b5578;box-shadow:none}.btn.gold{background:linear-gradient(135deg,#ffd978,#d99a27);color:#241907;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat,.card{background:linear-gradient(160deg,#141f33,#101827);border:1px solid var(--line);border-radius:16px;padding:18px}.stat strong{display:block;font-size:26px}.stat span,.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.card h2,.card h3{margin:0 0 12px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 16px}.section-head h2{margin:0;font-size:25px}
-.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted);font-weight:800}.field input,.field select,.field textarea{width:100%;background:#0b1322;color:var(--text);border:1px solid #334762;border-radius:9px;padding:11px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan)}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #26354b}th{color:#9fb4d1;font-size:11px;letter-spacing:.1em;text-transform:uppercase}td:last-child,th:last-child{text-align:right}.tag{display:inline-block;border-radius:999px;padding:3px 8px;background:#1d3656;color:#8cc6ff;font-size:11px;font-weight:800}.notice{border:1px solid #705b2b;background:#2b2415;color:#f5d98c;border-radius:12px;padding:12px 14px;font-size:13px;margin:12px 0}
-.good{color:var(--green)}.bad{color:var(--red)}.trade-card{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);background:#101a2a;border-radius:13px;margin:10px 0}.trade-card small{color:var(--muted)}.locked{filter:blur(5px);user-select:none}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #3b4d68;border-radius:14px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.item-row{display:flex;gap:8px;align-items:center;margin:8px 0}.item-row input{min-width:0}.item-row input:first-child{flex:2}.item-row input:nth-child(2){flex:1}
-footer{border-top:1px solid var(--line);margin-top:36px;padding:20px 0;color:var(--muted);font-size:12px}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#e8f4ff;color:#102039;padding:11px 17px;border-radius:10px;font-weight:800;display:none;box-shadow:0 10px 40px #0008;z-index:10}
-@media(max-width:760px){.shell{padding:14px}.stats{grid-template-columns:repeat(2,1fr)}.grid,.two{grid-template-columns:1fr}.hero{padding:24px}.hero .runner{width:130px;right:-5px;opacity:.35}.trade-card{grid-template-columns:1fr}.brand{font-size:16px}}
+.mechaman-scanner {
+  background: #101c32;
+  color: #eef6ff;
+  border: 1px solid #287ca8;
+  border-radius: 16px;
+  padding: 22px;
+  margin: 24px 0;
+  font-family: inherit;
+}
+.scanner-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.scanner-label {
+  color: #43d9ff;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+.scanner-header h2 {
+  margin: 5px 0;
+  font-size: 27px;
+}
+.scanner-status {
+  color: #65e6b2;
+  font-size: 11px;
+  font-weight: bold;
+}
+.scanner-update {
+  background: #192a45;
+  border: 1px solid #304b6c;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0;
+}
+.scanner-update h3 {
+  margin: 10px 0 6px;
+}
+.update-type {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.official { color: #62d9ff; }
+.info { color: #eac66b; }
+.unknown {
+  display: inline-block;
+  color: #ffd27a;
+  background: #49391f;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-size: 12px;
+}
+.scanner-update li {
+  margin: 7px 0;
+}
+.scanner-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+}
+.scanner-sources a {
+  color: #55d9ff;
+  text-decoration: none;
+}
+.scanner-sources a:hover {
+  text-decoration: underline;
+}
+.scanner-footnote {
+  color: #9eafc5;
+  font-size: 12px;
+  margin-top: 18px;
+}
 </style>
-</head>
-<body>
-<div class="shell">
-<header>
- <div class="brand"><img src="assets/favicon.png" alt="Web Runner icon"><div>HERO X HERO<small>COMMUNITY HUB</small></div></div>
- <div class="credit-pill">✦ <span id="creditCount">0</span> credits</div>
-</header>
-<nav aria-label="Main navigation">
- <button class="active" data-page="home">Home</button><button data-page="soul">Soul Blocks</button><button data-page="calculator">Trade Calculator</button><button data-page="trades">Trade Watch</button><button data-page="profile">Profile</button>
-</nav>
-<main id="app"></main>
-<footer>Unofficial community-made fan hub. Not affiliated with the creators of Hero x Hero. Drop rates and item values are community-entered estimates unless verified in-game.</footer>
-</div>
-<div class="toast" id="toast"></div>
-<script>
-const KEY='hxh_hub_v1';
-const state=JSON.parse(localStorage.getItem(KEY)||'{}');
-state.credits=Number.isFinite(state.credits)?state.credits:0;
-state.lastClaim=state.lastClaim||0; state.trades=Array.isArray(state.trades)?state.trades:[];
-state.odds=Array.isArray(state.odds)?state.odds:[];
-state.values=state.values||{};
-state.username=state.username||'Player';
-function save(){localStorage.setItem(KEY,JSON.stringify(state));updateCredits()}
-function updateCredits(){document.getElementById('creditCount').textContent=state.credits}
-function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2400)}
-function page(name){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));({home:home,soul:soul,calculator:calculator,trades:trades,profile:profile}[name]||home)()}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
-function home(){let claimed=Date.now()-state.lastClaim<86400000;document.getElementById('app').innerHTML=`
-<section class="hero"><div class="eyebrow">THE PLAYER COMMUNITY</div><h1>Trade smarter.<br>Play like a hero.</h1><p>Your Hero x Hero companion for Soul Block odds, fair-trade estimates, and community trade listings.</p><button class="btn gold" onclick="claim()">✦ Claim daily credit</button><img class="runner" src="assets/favicon.png" alt=""></section>
-<div class="stats"><div class="stat"><strong>✦ ${state.credits}</strong><span>Your credits</span></div><div class="stat"><strong>${state.trades.length}</strong><span>Trade listings on this device</span></div><div class="stat"><strong>${state.odds.length}</strong><span>Community drop entries</span></div><div class="stat"><strong>24h</strong><span>Between daily claims</span></div></div>
-<div class="grid"><section class="card"><h2>Quick start</h2><p class="muted">Look up community-entered Soul Block chances, compare trade values, or browse submitted offers.</p><div class="row"><button class="btn" onclick="page('soul')">Explore Soul Blocks</button><button class="btn secondary" onclick="page('calculator')">Calculate a trade</button></div></section><section class="card"><h2>Daily reward</h2><p class="muted">${claimed?'Your next credit will be available after the 24-hour cooldown.':'Claim one credit every 24 hours.'}</p><button class="btn gold" onclick="claim()" ${claimed?'disabled':''}>${claimed?'Already claimed':'Claim +1 credit'}</button></section></div>
-<div class="notice">Heads up: this first version saves data in this browser only. Shared trades, accounts, and synced credits need an online database and hosting.</div>`}
-function claim(){if(Date.now()-state.lastClaim<86400000){toast('Your daily credit is still on cooldown.');return}state.credits++;state.lastClaim=Date.now();save();toast('Daily credit claimed!');home()}
-function soul(){document.getElementById('app').innerHTML=`
-<div class="section-head"><h2>Soul Block odds</h2><span class="tag">Community database</span></div>
-<div class="notice">No official drop rates have been confirmed here. Add rates you have verified or collected; entries are labelled community data.</div>
-<div class="card"><h3>Add a drop chance</h3><div class="two"><div class="field"><label>SOUL BLOCK</label><input id="block" placeholder="e.g. Name of Soul Block"></div><div class="field"><label>REWARD / ITEM</label><input id="reward" placeholder="What can drop?"></div><div class="field"><label>CHANCE (%)</label><input id="chance" type="number" min="0" max="100" step="0.01" placeholder="e.g. 2.5"></div><div class="field"><label>RARITY / NOTES</label><input id="rarity" placeholder="Optional"></div></div><button class="btn" onclick="addOdds()">Add drop entry</button></div>
-<div class="card" style="margin-top:14px"><div class="section-head"><h3>Drop table</h3><span class="muted">${state.odds.length} entries</span></div><div style="overflow:auto"><table><thead><tr><th>Soul Block</th><th>Reward</th><th>Chance</th><th>Notes</th><th></th></tr></thead><tbody>${state.odds.length?state.odds.map((o,i)=>`<tr><td>${esc(o.block)}</td><td>${esc(o.reward)}</td><td>${o.chance}%</td><td>${esc(o.rarity||'—')}</td><td><button class="btn secondary" onclick="removeOdds(${i})">×</button></td></tr>`).join(''):'<tr><td colspan="5" class="muted">No drop rates entered yet. Add verified information above.</td></tr>'}</tbody></table></div></div>`}
-function addOdds(){let block=document.getElementById('block').value.trim(),reward=document.getElementById('reward').value.trim(),chance=Number(document.getElementById('chance').value),rarity=document.getElementById('rarity').value.trim();if(!block||!reward||!Number.isFinite(chance)||chance<0||chance>100){toast('Enter a block, reward, and chance from 0–100.');return}state.odds.push({block,reward,chance,rarity});save();soul()}
-function removeOdds(i){state.odds.splice(i,1);save();soul()}
-function calculator(){document.getElementById('app').innerHTML=`
-<div class="section-head"><h2>Trade calculator</h2><span class="tag">Custom item values</span></div><div class="notice">Values are estimates you enter—not official prices. Add each item's value using the same point scale.</div>
-<div class="two"><section class="card"><h3>Your offer</h3><div id="sideA"></div><button class="btn secondary" onclick="addItem('A')">+ Add item</button><h3 style="margin-top:18px">Total: <span id="totalA">0</span></h3></section>
-<section class="card"><h3>Their offer</h3><div id="sideB"></div><button class="btn secondary" onclick="addItem('B')">+ Add item</button><h3 style="margin-top:18px">Total: <span id="totalB">0</span></h3></section></div><div class="card" style="margin-top:14px"><h3>Trade result</h3><div id="result" class="muted">Add items and values to compare both sides.</div></div>`;addItem('A');addItem('B')}
-function addItem(side){let box=document.getElementById('side'+side),row=document.createElement('div');row.className='item-row';row.innerHTML='<input placeholder="Item name" aria-label="Item name"><input type="number" min="0" step="any" placeholder="Value" aria-label="Item value"><button class="btn secondary" aria-label="Remove item">×</button>';row.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));row.querySelector('button').onclick=()=>{row.remove();calc()};box.appendChild(row);calc()}
-function calc(){let sum=s=>[...document.querySelectorAll('#side'+s+' .item-row')].reduce((n,r)=>n+Math.max(0,Number(r.children[1].value)||0),0),a=sum('A'),b=sum('B');document.getElementById('totalA').textContent=a.toLocaleString();document.getElementById('totalB').textContent=b.toLocaleString();let d=a-b,el=document.getElementById('result');el.innerHTML=a===0&&b===0?'Add items and values to compare both sides.':`<strong class="${Math.abs(d)<.0001?'good':d>0?'bad':'good'}">${Math.abs(d)<.0001?'Values are even':d>0?'Your offer is higher by '+d.toLocaleString():'Their offer is higher by '+Math.abs(d).toLocaleString()}</strong><p class="muted">This is a simple value comparison, not a guarantee of trade fairness.</p>`}
-function trades(){document.getElementById('app').innerHTML=`
-<div class="section-head"><h2>Trade Watch</h2><span class="tag">Player-submitted offers</span></div><div class="notice">Each listing costs 1 credit to reveal. In this offline preview, listings are only stored in this browser—not shared with other players.</div>
-<div class="card"><h3>Post a trade</h3><div class="two"><div class="field"><label>YOU OFFER</label><input id="offer" placeholder="Items you're offering"></div><div class="field"><label>YOU WANT</label><input id="want" placeholder="Items you're looking for"></div></div><div class="field"><label>PLAYER NAME</label><input id="poster" placeholder="${esc(state.username)}"></div><button class="btn" onclick="postTrade()">Post trade</button></div>
-<div class="card" style="margin-top:14px"><div class="section-head"><h3>Recent listings</h3><span class="muted">${state.trades.length} posted</span></div>${state.trades.length?state.trades.map((t,i)=>`<div class="trade-card"><div><strong>${esc(t.poster)}</strong><div class="${t.unlocked?'':'locked'}"><small>OFFER: ${esc(t.offer)} &nbsp; → &nbsp; WANTS: ${esc(t.want)}</small></div><small>Posted ${new Date(t.time).toLocaleString()}</small></div><div>${t.unlocked?'<span class="tag">Unlocked</span>':`<button class="btn gold" onclick="unlockTrade(${i})">✦ Reveal · 1 credit</button>`}</div></div>`).join(''):'<div class="empty">No trades posted yet. Be the first to add one!</div>'}</div>`}
-function postTrade(){let offer=document.getElementById('offer').value.trim(),want=document.getElementById('want').value.trim(),poster=document.getElementById('poster').value.trim()||state.username;if(!offer||!want){toast('Fill in both sides of the trade.');return}state.trades.unshift({offer,want,poster,time:Date.now(),unlocked:false});save();trades();toast('Trade posted on this device.')}
-function unlockTrade(i){if(state.trades[i].unlocked){toast('You already revealed this trade.');return}if(state.credits<1){toast('You need 1 credit to reveal a trade.');return}state.credits--;state.trades[i].unlocked=true;save();trades();toast('Trade revealed!')}
-function profile(){let wait=Math.max(0,86400000-(Date.now()-state.lastClaim));document.getElementById('app').innerHTML=`
-<div class="section-head"><h2>Player profile</h2><span class="tag">This browser</span></div><div class="card"><div class="field"><label>DISPLAY NAME</label><input id="username" value="${esc(state.username)}" maxlength="24"></div><button class="btn" onclick="saveName()">Save name</button><div class="stats"><div class="stat"><strong>✦ ${state.credits}</strong><span>Available credits</span></div><div class="stat"><strong>${state.trades.length}</strong><span>Trades posted</span></div></div><p class="muted">${wait?'Next daily credit in approximately '+Math.ceil(wait/3600000)+' hour(s).':'Your daily credit is ready to claim.'}</p><button class="btn gold" onclick="claim()">Claim daily credit</button></div><div class="notice">Your profile and credits are saved locally in this browser. Clearing browser storage will reset this preview. A real multi-player launch needs secure accounts and a shared database.</div>`}
-function saveName(){state.username=document.getElementById('username').value.trim()||'Player';save();toast('Profile name saved.');profile()}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-updateCredits();home();
-</script>
-</body>
-</html>
