@@ -1,6 +1,13 @@
 name: Mechaman Scanner
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "scripts/mechaman_scan.py"
+      - ".github/workflows/mechaman-scanner.yml"
   schedule:
     - cron: "15 14 * * *"
   workflow_dispatch:
