@@ -37,6 +37,15 @@ footer{border-top:1px solid var(--line);padding:23px 18px;text-align:center;colo
 
 
 @keyframes snowfall{from{background-position:13px 9px,61px 39px}to{background-position:13px 640px,61px 820px}}
+.christmas-countdown{display:grid;grid-template-columns:minmax(180px,1fr) minmax(300px,1.25fr);align-items:center;gap:18px;margin:16px 0;padding:18px 20px;border:1px solid #b28a4c;border-radius:16px;background:linear-gradient(110deg,rgba(104,30,36,.96),rgba(12,58,36,.97) 55%,rgba(18,43,29,.97));box-shadow:0 10px 26px rgba(0,0,0,.25);position:relative;overflow:hidden}
+.christmas-countdown:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#d84d4d 0 25%,#f4d27d 25% 50%,#4ca66a 50% 75%,#d84d4d 75%)}
+.countdown-heading h2{color:#fff0c9;margin:7px 0 2px;font-size:clamp(21px,3vw,28px)}
+.countdown-heading p{margin:3px 0;color:#dce9d7}
+.countdown-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.countdown-unit{min-width:0;padding:12px 7px;border:1px solid rgba(226,195,121,.48);border-radius:10px;background:rgba(3,20,13,.62);text-align:center}
+.countdown-unit strong{display:block;color:#ffe09a;font-size:clamp(25px,4vw,36px);line-height:1.05;font-variant-numeric:tabular-nums}
+.countdown-unit span{display:block;margin-top:5px;color:#d8e6d7;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+@media(max-width:680px){.christmas-countdown{grid-template-columns:1fr;padding:16px}.countdown-clock{gap:6px}.countdown-unit{padding:10px 4px}}
 /* Shared Christmas finish across every page */
 a{color:#d9f0c7;text-decoration-color:#8eb77a;text-underline-offset:3px}
 a:hover{color:#ffe6a7}
@@ -82,6 +91,15 @@ footer{background:rgba(5,19,13,.8);border-top:2px solid #806a3e;box-shadow:0 -6p
 <main>
 <section id="home" class="view active">
   <div class="hero"><div><div class="kicker">Your community companion</div><h1>HERO x HERO HUB</h1><p class="lead">Explore Hero announcements, check what is known about Soul Blocks, compare trade values, and try the local trading-board demo.</p><div class="actions"><button class="btn primary" data-go="heroes">Explore Heroes</button><button class="btn" data-go="calculator">Calculate a Trade</button></div></div><div class="hero-art"><img fetchpriority="high" decoding="async" src="https://d16qp92u5x17m8.cloudfront.net/27402.webp8i8p1780160971.webp?quality=80&amp;type=jpg&amp;width=1568" alt="Official HERO x HERO promotional artwork"><strong>Collect. Compare. Trade.</strong><p class="small">HERO x HERO promotional artwork</p></div></div>
+  <div class="christmas-countdown" aria-label="Countdown to Christmas 2026">
+    <div class="countdown-heading"><span class="tag official">HOLIDAY COUNTDOWN</span><h2>Time until Christmas</h2><p id="christmasCountdownMessage" class="small">Counting down to December 25, 2026 · Your local time</p></div>
+    <div class="countdown-clock" role="timer" aria-label="Time remaining until Christmas">
+      <div class="countdown-unit"><strong id="christmasDays">--</strong><span>Days</span></div>
+      <div class="countdown-unit"><strong id="christmasHours">--</strong><span>Hours</span></div>
+      <div class="countdown-unit"><strong id="christmasMinutes">--</strong><span>Minutes</span></div>
+      <div class="countdown-unit"><strong id="christmasSeconds">--</strong><span>Seconds</span></div>
+    </div>
+  </div>
   <div class="stats"><div class="stat"><b>30+</b><span>Unique Hero Souls stated on the <a href="https://www.meta.com/experiences/hero-x-hero/25431670133092051/" target="_blank" rel="noopener">Meta game page</a></span></div><div class="stat"><b>2</b><span>Community-reported special-block estimates</span></div><div class="stat"><b id="homeCollectionCount">0 / 13</b><span>Tracked names collected in this browser</span></div></div>
   <div class="notice blue"><strong>Data honesty:</strong> public update posts confirm announcements, but not a complete official roster, fixed rarities, or verified block odds. Unknown information stays marked unknown.</div>
   <div class="section-head"><div><h2>Hub features</h2><p>Choose a section to get started.</p></div></div>
@@ -297,6 +315,21 @@ $("postTrade").addEventListener("click",()=>{const offer=$("offerItem").value.tr
 $("refreshListings").addEventListener("click",renderListings);
 $("compareTrade").addEventListener("click",()=>{const rawA=$("myValue").value.trim(),rawB=$("theirValue").value.trim();if(rawA===""||rawB===""){$("tradeResult").textContent="Enter a value for both sides before comparing.";return;}const a=Number(rawA),b=Number(rawB);if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0){$("tradeResult").textContent="Enter valid numbers of zero or more.";return;}const high=Math.max(a,b),diff=Math.abs(a-b),pct=high===0?0:diff/high*100;const message=a===b?"Exactly even by the values you entered.":pct<=10?"Close by the values you entered.":a>b?"Your entered side is higher.":"Their entered side is higher.";const fmt=n=>n.toLocaleString(undefined,{maximumFractionDigits:2});const r=$("tradeResult");r.replaceChildren();const strong=document.createElement("strong");strong.textContent=message;const p1=document.createElement("p");p1.textContent="Your side: "+($("myItems").value.trim()||"Unspecified")+" ("+fmt(a)+")";const p2=document.createElement("p");p2.textContent="Their side: "+($("theirItems").value.trim()||"Unspecified")+" ("+fmt(b)+")";const p3=document.createElement("p");p3.textContent="Difference: "+fmt(diff)+" ("+pct.toFixed(1)+"% of the higher value).";const note=document.createElement("p");note.className="small";note.textContent="This is only a comparison of your estimates, not an official trade value or guarantee.";r.append(strong,p1,p2,p3,note);});
 $("clearTrade").addEventListener("click",()=>{$("myItems").value="";$("theirItems").value="";$("myValue").value="";$("theirValue").value="";$("tradeResult").textContent="Enter both values, then choose Compare Trade.";});
+const christmasTarget=new Date(2026,11,25,0,0,0,0);
+function updateChristmasCountdown(){
+ const remaining=Math.max(0,christmasTarget.getTime()-Date.now());
+ const days=Math.floor(remaining/86400000);
+ const hours=Math.floor((remaining%86400000)/3600000);
+ const minutes=Math.floor((remaining%3600000)/60000);
+ const seconds=Math.floor((remaining%60000)/1000);
+ $("christmasDays").textContent=String(days).padStart(2,"0");
+ $("christmasHours").textContent=String(hours).padStart(2,"0");
+ $("christmasMinutes").textContent=String(minutes).padStart(2,"0");
+ $("christmasSeconds").textContent=String(seconds).padStart(2,"0");
+ $("christmasCountdownMessage").textContent=remaining===0?"Merry Christmas!":"Counting down to December 25, 2026 · Your local time";
+}
+updateChristmasCountdown();
+window.setInterval(updateChristmasCountdown,1000);
 load();renderHeroes();renderProfile();renderListings();loadAutomaticFeed();
 })();
 </script>
