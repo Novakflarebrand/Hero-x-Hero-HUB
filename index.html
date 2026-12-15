@@ -66,7 +66,7 @@ footer{border-top:1px solid var(--line);padding:23px 18px;text-align:center;colo
     <div class="card"><span class="tag community">COMMUNITY REPORT</span><h3>Rainbow Sorcerer Special Block</h3><p><strong>Super Soul estimate:</strong> 30% (unverified player report).</p><p>Not a developer-confirmed probability. Treat as an estimate only.</p></div>
     <div class="card"><span class="tag unknown">ODDS UNKNOWN</span><h3>Sandman Secret Form Blocks</h3><p><strong>Drop chance:</strong> Unknown.</p><p>New Sandman Souls were announced; exact block odds and opening source are not established here.</p></div>
     <div class="card"><span class="tag unknown">ODDS UNKNOWN</span><h3>Event / Limited Blocks</h3><p><strong>Drop chance:</strong> Unknown unless a dated reliable source is added.</p><p>Temporary boosts must be checked against the relevant event announcement.</p></div>
-    <div class="card"><span class="tag official">OFFICIAL STORE INFO</span><h3>Starter Pack</h3><p>The Meta store lists a Starter Pack add-on, but the listing does not provide a full block probability table.</p><p><a href="https://www.meta.com/experiences/hero-x-hero/25431670133092051/" target="_blank" rel="noopener">Meta game page ↗</a></p></div>
+    <div class="card"><span class="tag official">OFFICIAL ADD-ON LISTING</span><h3>Starter Pack</h3><p>Includes <strong>1 Premium Random Soul Block (at least Epic)</strong>, plus other items.</p><p>This is the minimum tier for the included random block—not a probability for a specific Hero or Soul.</p><p><a href="https://queststoredb.com/add-on/starter-pack-2086068341999135/" target="_blank" rel="noopener">Starter Pack details ↗</a> · <a href="https://www.meta.com/experiences/hero-x-hero/25431670133092051/" target="_blank" rel="noopener">Meta game page ↗</a></p></div>
   </div>
   <div class="notice blue">Player-reported percentages are not guarantees. Official drop rates will only be labeled official when a developer source publishes them.</div>
 </section>
@@ -97,7 +97,8 @@ footer{border-top:1px solid var(--line);padding:23px 18px;text-align:center;colo
 </section>
 <section id="scanner" class="view">
   <div class="section-head"><div><div class="kicker">Update monitor</div><h2>🤖 Mechaman Scanner</h2><p>Tracks Heroes confirmed obtainable by opening Soul Blocks, new Soul Cubes and Blocks, and newly announced drop chances.</p></div><span class="tag official">REVIEWED DEC 15, 2026</span></div>
-  <div class="notice blue"><strong>Scanner status:</strong> this page is a manually maintained report, not a live game feed. The ChatGPT scanner reminder does not automatically publish to GitHub.</div>
+  <div class="notice blue"><strong>Scanner status:</strong> GitHub Actions checks the public developer-post index daily. New posts are flagged for review; a post announcement alone does not prove a Hero can be obtained by opening a Soul Block.</div>
+  <div class="card" style="margin-bottom:12px"><h3>📡 Automatic developer-post feed</h3><p class="small">New announcements are detected automatically. The publication date is kept separate from the date the scanner first sees a post. Every new entry needs review for Soul Block availability, new Blocks, or published odds.</p><div id="automaticFeed"><p class="small">The automatic feed will appear after the first successful scan.</p></div><p id="scannerCheckedAt" class="small"></p></div>
   <div class="card"><span class="tag official">DEVELOPER POST · DEC 11, 2026</span><h3>⚡ Thunderlord Descends!</h3><p>The developer update index lists a Thunderlord announcement. A confirmed Soul Block source and drop chance are not established by the index.</p><p><strong>Available from opening a block:</strong> Unknown. <strong>Odds:</strong> Unknown.</p></div>
   <div class="card" style="margin-top:12px"><span class="tag official">DEVELOPER POST · NOV 26, 2026</span><h3>🌋 Thanksgiving Treasure Hunt & New Lavahead Souls</h3><p>The developer update index lists new Lavahead Souls.</p><p><strong>Opening source:</strong> Not confirmed by the index. <strong>Odds:</strong> Unknown.</p></div>
   <div class="card" style="margin-top:12px"><span class="tag official">DEVELOPER POST · OCT 23, 2026</span><h3>Vessel Has Arrived</h3><p>The developer update index lists a Vessel announcement.</p><p><strong>Opening source:</strong> Not confirmed by the index. <strong>Odds:</strong> Unknown.</p></div>
@@ -127,6 +128,32 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){co
 function show(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll("nav button[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));if(name==="profile")renderProfile();if(name==="trading")renderListings();window.scrollTo({top:0,behavior:"smooth"});}
 document.querySelectorAll("nav button[data-view]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
+async function loadAutomaticFeed(){
+ const root=$("automaticFeed");
+ try{
+  const response=await fetch("./scanner-feed.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("feed not ready");
+  const feed=await response.json();
+  root.replaceChildren();
+  const fresh=Array.isArray(feed.new_posts)?feed.new_posts:[];
+  const posts=fresh.length?fresh:(Array.isArray(feed.recent_posts)?feed.recent_posts.slice(0,5):[]);
+  if(!posts.length){const empty=document.createElement("p");empty.className="small";empty.textContent="No developer posts are listed in the latest scan.";root.append(empty);}
+  posts.forEach(post=>{
+   const row=document.createElement("div");row.className="item";
+   const info=document.createElement("div");
+   const tag=document.createElement("span");tag.className="tag "+(fresh.length?"community":"official");tag.textContent=fresh.length?"NEW POST · REVIEW NEEDED":"DEVELOPER POST";
+   const title=document.createElement("h3");title.textContent=post.title||"Untitled developer post";
+   const date=document.createElement("p");date.textContent=post.first_seen_on?("First detected: "+post.first_seen_on):"Listed in developer-post feed";
+   info.append(tag,title,date);
+   const link=document.createElement("a");link.href=post.url||"https://queststoredb.com/game/hero-x-hero-25431670133092051/posts";link.target="_blank";link.rel="noopener";link.textContent="Open source ↗";
+   row.append(info,link);root.append(row);
+  });
+  if(fresh.length){const note=document.createElement("p");note.className="small";note.textContent="New posts are not automatically classified as Heroes obtainable from opened Soul Blocks. That must be confirmed from the announcement.";root.append(note);}
+  $("scannerCheckedAt").textContent=feed.checked_at_utc?("Last automatic scan: "+new Date(feed.checked_at_utc).toLocaleString()):"";
+ }catch(e){
+  root.replaceChildren();const msg=document.createElement("p");msg.className="small";msg.textContent="Automatic feed has not completed its first scan yet. The manual report below is still available.";root.append(msg);
+ }
+}
 function renderHeroes(){const q=$("heroSearch").value.toLowerCase();const root=$("heroList");root.replaceChildren();const found=heroes.filter(h=>h.name.toLowerCase().includes(q));if(!found.length){const d=document.createElement("div");d.className="empty";d.textContent="No matching Heroes found.";root.append(d);return;}found.forEach(h=>{const row=document.createElement("div");row.className="item";const left=document.createElement("div");const title=document.createElement("h3");title.textContent=h.name;const p=document.createElement("p");p.textContent=h.post+" · "+h.date;const p2=document.createElement("p");p2.textContent="Soul Block source: not confirmed by the update index.";left.append(title,p,p2);const right=document.createElement("div");right.className="right";const tag=document.createElement("span");tag.className="tag unknown";tag.textContent="RARITY UNVERIFIED";right.append(tag);row.append(left,right);root.append(row);});}
 $("heroSearch").addEventListener("input",renderHeroes);
 function format(ms){let s=Math.ceil(ms/1000);const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;return h+"h "+m+"m "+s+"s";}
@@ -138,7 +165,7 @@ $("postTrade").addEventListener("click",()=>{const offer=$("offerItem").value.tr
 $("refreshListings").addEventListener("click",renderListings);
 $("compareTrade").addEventListener("click",()=>{const a=Number($("myValue").value),b=Number($("theirValue").value);if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0){$("tradeResult").textContent="Enter valid values of zero or more.";return;}const diff=Math.abs(a-b),pct=Math.max(a,b)===0?0:diff/Math.max(a,b)*100;let message=pct<=10?"The values you entered are close.":a>b?"Your entered side is higher.":"Their entered side is higher.";const r=$("tradeResult");r.replaceChildren();const strong=document.createElement("strong");strong.textContent=message;const p1=document.createElement("p");p1.textContent="Your side: "+($("myItems").value.trim()||"Unspecified")+" ("+a+")";const p2=document.createElement("p");p2.textContent="Their side: "+($("theirItems").value.trim()||"Unspecified")+" ("+b+")";const p3=document.createElement("p");p3.textContent="Difference: "+diff.toFixed(2)+" ("+pct.toFixed(1)+"% of higher value).";r.append(strong,p1,p2,p3);});
 $("clearTrade").addEventListener("click",()=>{$("myItems").value="";$("theirItems").value="";$("myValue").value="0";$("theirValue").value="0";$("tradeResult").textContent="Enter both values, then choose Compare Trade.";});
-load();renderHeroes();renderProfile();renderListings();
+load();renderHeroes();renderProfile();renderListings();loadAutomaticFeed();
 })();
 </script>
 </body>
