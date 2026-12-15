@@ -29,6 +29,18 @@ input,textarea,select{width:100%;padding:10px 11px;background:#0a1728;color:var(
 footer{border-top:1px solid var(--line);padding:23px 18px;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-art{justify-self:start}}
 @media(max-width:580px){.grid,.stats,.row2{grid-template-columns:1fr}.top{padding:12px}nav{width:100%}nav button{flex:1 1 30%;font-size:12px;padding:8px 5px}.item{align-items:flex-start;flex-direction:column}.right{text-align:left}}
+
+/* Holiday city makeover: real HERO x HERO city screenshot with fan-made seasonal decorations */
+.winter-city{position:relative;isolation:isolate;overflow:hidden;min-height:235px;margin:18px 0 22px;border:1px solid #8b7046;border-radius:16px;background:#10243a}
+.winter-city img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:0;filter:saturate(.86) brightness(.76)}
+.winter-city:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,17,31,.9),rgba(7,24,39,.42) 58%,rgba(8,20,32,.15)),radial-gradient(ellipse at 15% 0%,rgba(255,255,255,.16),transparent 48%)}
+.winter-city:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background-image:radial-gradient(circle,#fff 1.2px,transparent 1.8px),radial-gradient(circle,#dff7ff 1px,transparent 1.7px),radial-gradient(circle,#ffd78b 2px,transparent 3px);background-size:73px 67px,113px 91px,145px 100px;background-position:12px 8px,42px 28px,20px 13px;opacity:.72}
+.winter-copy{position:relative;z-index:3;max-width:560px;padding:27px 25px;color:#fff}
+.winter-copy .kicker{color:#bdefff}.winter-copy h2{font-size:clamp(24px,4vw,34px);margin:5px 0}.winter-copy p{color:#e3f0fa;margin:5px 0}
+.winter-garland{height:16px;margin:-3px 18px 0;border-top:3px solid #32744d;border-radius:0 0 50% 50%;position:relative;filter:drop-shadow(0 2px 2px #08111b)}
+.winter-garland:after{content:"";position:absolute;left:4%;right:4%;top:-7px;height:8px;background:radial-gradient(circle at 4% 50%,#ffdb83 0 3px,transparent 4px),radial-gradient(circle at 18% 50%,#e85d5d 0 3px,transparent 4px),radial-gradient(circle at 32% 50%,#fff0c4 0 3px,transparent 4px),radial-gradient(circle at 46% 50%,#65d5a1 0 3px,transparent 4px),radial-gradient(circle at 60% 50%,#ffdb83 0 3px,transparent 4px),radial-gradient(circle at 74% 50%,#e85d5d 0 3px,transparent 4px),radial-gradient(circle at 88% 50%,#fff0c4 0 3px,transparent 4px)}
+.winter-label{display:inline-block;padding:5px 9px;border:1px solid #9b7846;border-radius:999px;background:#193c35;color:#d6ffe4;font-size:10px;font-weight:850;letter-spacing:1px}
+@media(max-width:580px){.winter-city{min-height:215px}.winter-copy{padding:23px 18px}}
 </style>
 </head>
 <body>
@@ -41,6 +53,11 @@ footer{border-top:1px solid var(--line);padding:23px 18px;text-align:center;colo
 <main>
 <section id="home" class="view active">
   <div class="hero"><div><div class="kicker">Your community companion</div><h1>HERO x HERO HUB</h1><p class="lead">Explore Hero announcements, check what is known about Soul Blocks, compare trade values, and try the local trading-board demo.</p><div class="actions"><button class="btn primary" data-go="heroes">Explore Heroes</button><button class="btn" data-go="calculator">Calculate a Trade</button></div></div><div class="hero-art"><img src="https://d16qp92u5x17m8.cloudfront.net/27402.webp8i8p1780160971.webp?quality=80&amp;type=jpg&amp;width=1568" alt="Official HERO x HERO promotional artwork"><strong>Collect. Compare. Trade.</strong><p class="small">HERO x HERO promotional artwork</p></div></div>
+  <div class="winter-garland" aria-hidden="true"></div>
+  <section class="winter-city" aria-label="HERO x HERO city with fan-made Christmas decorations">
+    <img src="https://d16qp92u5x17m8.cloudfront.net/27402.jpegseev1787429417.jpeg?quality=80&amp;type=jpg&amp;width=1920" alt="HERO x HERO city street with tall buildings and billboards">
+    <div class="winter-copy"><span class="winter-label">HOLIDAY CITY EDITION</span><h2>Winter has reached the city.</h2><p>The familiar HERO x HERO streets, dressed up with snow, festive lights, and a little holiday spirit.</p></div>
+  </section>
   <div class="stats"><div class="stat"><b>30+</b><span>Unique Hero Souls stated on the <a href="https://www.meta.com/experiences/hero-x-hero/25431670133092051/" target="_blank" rel="noopener">Meta game page</a></span></div><div class="stat"><b>2</b><span>Community-reported special-block estimates</span></div><div class="stat"><b id="homeCollectionCount">0 / 11</b><span>Tracked names collected in this browser</span></div></div>
   <div class="notice blue"><strong>Data honesty:</strong> public update posts confirm announcements, but not a complete official roster, fixed rarities, or verified block odds. Unknown information stays marked unknown.</div>
   <div class="section-head"><div><h2>Hub features</h2><p>Choose a section to get started.</p></div></div>
