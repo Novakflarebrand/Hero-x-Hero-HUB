@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10291f">
+<meta name="description" content="An unofficial HERO x HERO fan hub for Heroes, Soul Blocks, trade comparisons, a local trading-board demo, and developer updates. Winter City Edition.">
+<meta property="og:title" content="HERO x HERO HUB — Winter City Edition">
+<meta property="og:description" content="Explore Heroes, Soul Blocks, trade comparisons, and developer updates in a festive fan-made hub.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://novakflarebrand.github.io/Hero-x-Hero-HUB/assets/christmas-city.webp">
 <title>HERO x HERO HUB</title>
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="shortcut icon" href="assets/favicon.ico">
@@ -71,7 +76,7 @@ footer{background:rgba(5,19,13,.8);border-top:2px solid #806a3e;box-shadow:0 -6p
 <header><div class="top">
   <div class="brand"><img class="logo" src="assets/favicon.png" alt="HERO x HERO Hub icon"><div><strong>HERO x HERO HUB</strong><small>UNOFFICIAL FAN-MADE COMMUNITY SITE</small></div></div>
   <nav aria-label="Main navigation">
-    <button class="active" data-view="home">Home</button><button data-view="heroes">Heroes</button><button data-view="blocks">Soul Blocks</button><button data-view="calculator">Trade Calculator</button><button data-view="trading">Trading Board</button><button data-view="profile">Profile</button><button data-view="scanner">Mechaman Scanner</button>
+    <button class="active" data-view="home" aria-current="page">Home</button><button data-view="heroes">Heroes</button><button data-view="blocks">Soul Blocks</button><button data-view="calculator">Trade Calculator</button><button data-view="trading">Trading Board</button><button data-view="profile">Profile</button><button data-view="scanner">Mechaman Scanner</button>
   </nav>
 </div></header>
 <main>
@@ -186,7 +191,7 @@ function makeGuestId(){
 const $=id=>document.getElementById(id);
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&typeof x==="object"){state.name=typeof x.name==="string"?x.name.slice(0,24):"Player";state.guestId=typeof x.guestId==="string"?x.guestId:"";state.metaUsername=typeof x.metaUsername==="string"?x.metaUsername.slice(0,30):"";state.useMetaUsername=x.useMetaUsername===true;state.credits=Math.max(0,Math.floor(Number(x.credits)||0));state.nextCreditAt=Number.isFinite(Number(x.nextCreditAt))?Number(x.nextCreditAt):0;state.listings=Array.isArray(x.listings)?x.listings.filter(item=>item&&typeof item==="object"&&typeof item.id==="string"&&typeof item.offer==="string"&&typeof item.want==="string").slice(-50):[];state.revealed=Array.isArray(x.revealed)?x.revealed.filter(id=>typeof id==="string"):[];state.ownedHeroes=Array.isArray(x.ownedHeroes)?x.ownedHeroes.filter(name=>typeof name==="string"):[];}}catch(e){console.warn("Local demo data could not be read",e);}if(!state.guestId)state.guestId=makeGuestId();save();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.warn("Local demo data could not be saved",e);}}
-function show(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll("nav button[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));if(name==="profile")renderProfile();if(name==="trading")renderListings();window.scrollTo({top:0,behavior:"smooth"});}
+function show(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll("nav button[data-view]").forEach(b=>{const active=b.dataset.view===name;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});if(name==="profile")renderProfile();if(name==="trading")renderListings();window.scrollTo({top:0,behavior:"smooth"});}
 document.querySelectorAll("nav button[data-view]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
 async function loadAutomaticFeed(){
@@ -229,7 +234,7 @@ async function loadAutomaticFeed(){
  }
 }
 $("reloadFeed").addEventListener("click",async()=>{const button=$("reloadFeed");button.disabled=true;button.textContent="Loading…";try{await loadAutomaticFeed();}finally{button.disabled=false;button.textContent="Reload saved feed";}});
-window.addEventListener("storage",event=>{if(event.key!==KEY||!event.newValue)return;try{const fresh=JSON.parse(event.newValue);if(!fresh||typeof fresh!=="object")return;state.name=typeof fresh.name==="string"?fresh.name.slice(0,24):"Player";state.guestId=typeof fresh.guestId==="string"?fresh.guestId:state.guestId;state.metaUsername=typeof fresh.metaUsername==="string"?fresh.metaUsername.slice(0,30):"";state.useMetaUsername=fresh.useMetaUsername===true;state.credits=Math.max(0,Math.floor(Number(fresh.credits)||0));state.nextCreditAt=Number.isFinite(Number(fresh.nextCreditAt))?Number(fresh.nextCreditAt):0;state.listings=Array.isArray(fresh.listings)?fresh.listings.filter(item=>item&&typeof item==="object"&&typeof item.id==="string"&&typeof item.offer==="string"&&typeof item.want==="string").slice(-50):[];state.revealed=Array.isArray(fresh.revealed)?fresh.revealed.filter(id=>typeof id==="string"):[];state.ownedHeroes=Array.isArray(fresh.ownedHeroes)?fresh.ownedHeroes.filter(name=>typeof name==="string"):[];if($("profile").classList.contains("active"))renderProfile();if($("trading").classList.contains("active"))renderListings();renderHeroes();}catch(error){console.warn("Could not sync this browser tab",error);}});
+window.addEventListener("storage",event=>{if(event.key!==KEY||!event.newValue)return;try{const fresh=JSON.parse(event.newValue);if(!fresh||typeof fresh!=="object")return;state.name=typeof fresh.name==="string"?fresh.name.slice(0,24):"Player";state.guestId=typeof fresh.guestId==="string"?fresh.guestId:state.guestId;state.metaUsername=typeof fresh.metaUsername==="string"?fresh.metaUsername.slice(0,30):"";state.useMetaUsername=fresh.useMetaUsername===true;state.credits=Math.max(0,Math.floor(Number(fresh.credits)||0));state.nextCreditAt=Number.isFinite(Number(fresh.nextCreditAt))?Number(fresh.nextCreditAt):0;state.listings=Array.isArray(fresh.listings)?fresh.listings.filter(item=>item&&typeof item==="object"&&typeof item.id==="string"&&typeof item.offer==="string"&&typeof item.want==="string").slice(-50):[];state.revealed=Array.isArray(fresh.revealed)?fresh.revealed.filter(id=>typeof id==="string"):[];state.ownedHeroes=Array.isArray(fresh.ownedHeroes)?fresh.ownedHeroes.filter(name=>typeof name==="string"):[];if($("profile").classList.contains("active")){ $("playerId").textContent=activePlayerId();$("playerIdType").textContent=state.useMetaUsername?"Using Meta username as Player ID (not ownership-verified).":"Using generated HXH guest ID.";$("creditCount").textContent=state.credits;updateCreditTimer();if(document.activeElement!==$("displayName"))$("displayName").value=state.name;if(document.activeElement!==$("metaUsername"))$("metaUsername").value=state.metaUsername;}if($("trading").classList.contains("active"))renderListings();renderHeroes();}catch(error){console.warn("Could not sync this browser tab",error);}});
 function renderHeroes(){
  const q=$("heroSearch").value.toLowerCase();
  const root=$("heroList");root.replaceChildren();
