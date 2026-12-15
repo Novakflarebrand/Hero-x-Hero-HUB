@@ -1,135 +1,145 @@
-
-<!-- MECHAMAN SCANNER -->
-<section class="mechaman-scanner">
-  <div class="scanner-header">
-    <div>
-      <p class="scanner-label">ZAPDOS INTELLIGENCE SYSTEM</p>
-      <h2>🤖 Mechaman Scanner</h2>
-      <p>Tracking new Heroes, Soul Cubes, and hatch information.</p>
-    </div>
-    <span class="scanner-status">● SCAN REPORT</span>
-  </div>
-
-  <div class="scanner-update">
-    <span class="update-type official">DEVELOPER POST</span>
-    <h3>⚡ Thunderlord Descends!</h3>
-    <p><strong>December 11, 2026</strong></p>
-    <p>A new update announcement was posted. Exact Soul Block, hatching method, and drop odds are not confirmed here.</p>
-    <span class="unknown">Hatching details: Unknown</span>
-  </div>
-
-  <div class="scanner-update">
-    <span class="update-type official">DEVELOPER POST</span>
-    <h3>🌋 New Lavahead Souls</h3>
-    <p><strong>November 26, 2026</strong></p>
-    <p>New Lavahead Souls were announced in the Thanksgiving Treasure Hunt update.</p>
-    <span class="unknown">Exact drop odds: Unknown</span>
-  </div>
-
-  <div class="scanner-update">
-    <span class="update-type info">SCANNER RULE</span>
-    <h3>🔍 What Mechaman Tracks</h3>
-    <ul>
-      <li>New Heroes that can be obtained or hatched.</li>
-      <li>New Soul Cubes and Soul Blocks.</li>
-      <li>Confirmed hatching methods.</li>
-      <li>Officially announced drop chances.</li>
-      <li>Community reports, clearly marked as unconfirmed.</li>
-    </ul>
-    <p><strong>Not tracked:</strong> Hero rarity changes.</p>
-  </div>
-
-  <div class="scanner-sources">
-    <h3>📡 Scanner Sources</h3>
-    <a href="https://queststoredb.com/game/hero-x-hero-25431670133092051/posts"
-       target="_blank" rel="noopener">Developer update posts ↗</a>
-    <a href="https://www.meta.com/experiences/hero-x-hero/25431670133092051/"
-       target="_blank" rel="noopener">Official Meta game page ↗</a>
-  </div>
-
-  <p class="scanner-footnote">
-    Last report: December 15, 2026.
-    Unknown odds are never guessed. Community reports are not official confirmation.
-  </p>
-</section>
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1528">
+<title>HERO x HERO HUB</title>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="shortcut icon" href="assets/favicon.ico">
 <style>
-.mechaman-scanner {
-  background: #101c32;
-  color: #eef6ff;
-  border: 1px solid #287ca8;
-  border-radius: 16px;
-  padding: 22px;
-  margin: 24px 0;
-  font-family: inherit;
-}
-.scanner-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-.scanner-label {
-  color: #43d9ff;
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: bold;
-}
-.scanner-header h2 {
-  margin: 5px 0;
-  font-size: 27px;
-}
-.scanner-status {
-  color: #65e6b2;
-  font-size: 11px;
-  font-weight: bold;
-}
-.scanner-update {
-  background: #192a45;
-  border: 1px solid #304b6c;
-  border-radius: 12px;
-  padding: 16px;
-  margin: 12px 0;
-}
-.scanner-update h3 {
-  margin: 10px 0 6px;
-}
-.update-type {
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-.official { color: #62d9ff; }
-.info { color: #eac66b; }
-.unknown {
-  display: inline-block;
-  color: #ffd27a;
-  background: #49391f;
-  border-radius: 6px;
-  padding: 6px 9px;
-  font-size: 12px;
-}
-.scanner-update li {
-  margin: 7px 0;
-}
-.scanner-sources {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 20px;
-}
-.scanner-sources a {
-  color: #55d9ff;
-  text-decoration: none;
-}
-.scanner-sources a:hover {
-  text-decoration: underline;
-}
-.scanner-footnote {
-  color: #9eafc5;
-  font-size: 12px;
-  margin-top: 18px;
-}
+:root{--bg:#091323;--panel:#12223a;--panel2:#182d49;--line:#2b4b69;--cyan:#56ddff;--gold:#ffd27a;--muted:#a9bbd0;--white:#f4f8ff;--green:#76e3b5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#183b59 0,transparent 34%),var(--bg);color:var(--white);font:15px/1.55 system-ui,Segoe UI,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#091323ed;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.top{max-width:1160px;margin:auto;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,#12688a,#182e4c);border:1px solid #55c9ed;font-size:22px}.brand strong{letter-spacing:1.4px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}
+nav{display:flex;gap:6px;flex-wrap:wrap}button{cursor:pointer;font:inherit}nav button,.btn{color:var(--white);background:#152840;border:1px solid var(--line);padding:8px 11px;border-radius:9px;font-weight:650}nav button:hover,.btn:hover{border-color:var(--cyan)}nav button.active{background:#15506d;border-color:var(--cyan)}
+main{max-width:1160px;margin:26px auto;padding:0 18px 50px}.view{display:none}.view.active{display:block}
+.hero{padding:30px;border:1px solid #37647e;border-radius:19px;background:linear-gradient(115deg,#11344d,#192a47 64%,#41311c);display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:center}
+.kicker{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(32px,5vw,48px);line-height:1.1;margin:7px 0 10px}h2{font-size:27px;margin:3px 0 10px}h3{margin:3px 0 8px}.lead{font-size:17px;color:#d5e6f5}.hero-art{text-align:center;padding:15px;border:1px solid #755d36;border-radius:14px;background:#09172766}.hero-art b{font-size:38px;display:block}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:26px 0 14px}.section-head p,.muted{color:var(--muted);margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.card p{color:#c5d4e4;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.stat{padding:13px;border:1px solid var(--line);background:#0d1c30;border-radius:12px}.stat b{display:block;font-size:25px;color:var(--gold)}.stat span{color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.primary{background:#0d607e;border-color:#3dc5e9}.gold{background:#5d4723;border-color:#98743e;color:#ffe5af}
+.notice{padding:12px 14px;margin:13px 0;background:#352b1b;color:#ffe1a3;border:1px solid #7a6037;border-radius:11px}.notice.blue{background:#10293c;border-color:#31617a;color:#d9f5ff}.notice.red{background:#351e28;border-color:#75404b;color:#ffd0d4}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.5px;padding:4px 8px;border-radius:999px;border:1px solid #425c77;background:#253a54;color:#d9eaff}.tag.official{background:#10394b;border-color:#28627c;color:#82e4ff}.tag.community{background:#47351e;border-color:#80633a;color:#ffdc98}.tag.unknown{background:#382d20;border-color:#6c5432;color:#ffd38b}
+input,textarea,select{width:100%;padding:10px 11px;background:#0a1728;color:var(--white);border:1px solid #3a526e;border-radius:9px;font:inherit}label{display:block;color:#c5d4e4;font-size:13px;font-weight:650;margin-bottom:5px}.field{margin:10px 0}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.search{max-width:290px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#0d1c30;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:9px 0}.item p{margin:4px 0;color:var(--muted)}.right{text-align:right}.result{background:#0d1c30;border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:12px}.empty{text-align:center;padding:23px;color:var(--muted);border:1px dashed #3a5673;border-radius:12px}
+.credit{font-size:37px;font-weight:850;color:var(--gold)}.small{font-size:12px;color:var(--muted)}.sources{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.sources a{padding:7px 10px;border:1px solid var(--line);background:#102239;border-radius:8px;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:23px 18px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-art{justify-self:start}}
+@media(max-width:580px){.grid,.stats,.row2{grid-template-columns:1fr}.top{padding:12px}nav{width:100%}nav button{flex:1 1 30%;font-size:12px;padding:8px 5px}.item{align-items:flex-start;flex-direction:column}.right{text-align:left}}
 </style>
+</head>
+<body>
+<header><div class="top">
+  <div class="brand"><div class="logo">⚡</div><div><strong>HERO x HERO HUB</strong><small>UNOFFICIAL FAN-MADE COMMUNITY SITE</small></div></div>
+  <nav aria-label="Main navigation">
+    <button class="active" data-view="home">Home</button><button data-view="heroes">Heroes</button><button data-view="blocks">Soul Blocks</button><button data-view="calculator">Trade Calculator</button><button data-view="trading">Trading Board</button><button data-view="profile">Profile</button><button data-view="scanner">Mechaman Scanner</button>
+  </nav>
+</div></header>
+<main>
+<section id="home" class="view active">
+  <div class="hero"><div><div class="kicker">Your community companion</div><h1>HERO x HERO HUB</h1><p class="lead">Explore Hero announcements, check what is known about Soul Blocks, compare trade values, and try the local trading-board demo.</p><div class="actions"><button class="btn primary" data-go="heroes">Explore Heroes</button><button class="btn" data-go="calculator">Calculate a Trade</button></div></div><div class="hero-art"><b>🦸</b><strong>Collect. Compare. Trade.</strong><p class="small">Built for HERO x HERO players</p></div></div>
+  <div class="stats"><div class="stat"><b>7</b><span>Named Hero / Soul announcements</span></div><div class="stat"><b>2</b><span>Community-reported special-block estimates</span></div><div class="stat"><b>?</b><span>Official hatch odds not confirmed</span></div></div>
+  <div class="notice blue"><strong>Data honesty:</strong> public update posts confirm announcements, but not a complete official roster, fixed rarities, or verified block odds. Unknown information stays marked unknown.</div>
+  <div class="section-head"><div><h2>Hub features</h2><p>Choose a section to get started.</p></div></div>
+  <div class="grid">
+    <div class="card"><h3>🦸 Hero Directory</h3><p>See named Hero releases. Rarity and hatch source are marked unverified until supported.</p><button class="btn" data-go="heroes">Open Heroes</button></div>
+    <div class="card"><h3>🧊 Soul Block Info</h3><p>Keep official details separate from player-reported estimates.</p><button class="btn" data-go="blocks">Open Soul Blocks</button></div>
+    <div class="card"><h3>⚖️ Trade Calculator</h3><p>Compare values you enter. These are not official game prices.</p><button class="btn" data-go="calculator">Compare values</button></div>
+    <div class="card"><h3>🔁 Trading Board</h3><p>Create example listings and reveal them with demo credits.</p><button class="btn" data-go="trading">Open board</button></div>
+    <div class="card"><h3>👤 Player Profile</h3><p>Set a display name and claim one local demo credit every 24 hours.</p><button class="btn" data-go="profile">Open profile</button></div>
+    <div class="card"><h3>🤖 Mechaman Scanner</h3><p>Read update notes and see what is still unknown about hatching.</p><button class="btn" data-go="scanner">View scan report</button></div>
+  </div>
+</section>
+<section id="heroes" class="view">
+  <div class="section-head"><div><div class="kicker">Database</div><h2>Hero Directory</h2><p>These names appear in the developer update index; this is not a complete verified roster.</p></div><input id="heroSearch" class="search" placeholder="Search Heroes…" aria-label="Search Heroes"></div>
+  <div class="notice"><strong>Rarity:</strong> left unverified rather than guessed. This project treats rarities as fixed and does not track rarity changes. An announcement alone does not confirm that a Hero can be hatched.</div>
+  <div id="heroList"></div>
+</section>
+<section id="blocks" class="view">
+  <div class="section-head"><div><div class="kicker">Drop information</div><h2>Soul Blocks</h2><p>Only sourced information is shown, with the source type labeled.</p></div></div>
+  <div class="grid">
+    <div class="card"><span class="tag unknown">ODDS UNKNOWN</span><h3>Standard Soul Block</h3><p><strong>Drop chance:</strong> Unknown.</p><p>A complete verified probability table was not available in the sources checked.</p></div>
+    <div class="card"><span class="tag community">COMMUNITY REPORT</span><h3>Red Sorcerer Special Block</h3><p><strong>Super Soul estimate:</strong> 10% (unverified player report).</p><p>Not a developer-confirmed probability. Treat as an estimate only.</p></div>
+    <div class="card"><span class="tag community">COMMUNITY REPORT</span><h3>Rainbow Sorcerer Special Block</h3><p><strong>Super Soul estimate:</strong> 30% (unverified player report).</p><p>Not a developer-confirmed probability. Treat as an estimate only.</p></div>
+    <div class="card"><span class="tag unknown">ODDS UNKNOWN</span><h3>Sandman Secret Form Blocks</h3><p><strong>Drop chance:</strong> Unknown.</p><p>New Sandman Souls were announced; exact block odds and hatch source are not established here.</p></div>
+    <div class="card"><span class="tag unknown">ODDS UNKNOWN</span><h3>Event / Limited Blocks</h3><p><strong>Drop chance:</strong> Unknown unless a dated reliable source is added.</p><p>Temporary boosts must be checked against the relevant event announcement.</p></div>
+    <div class="card"><span class="tag official">OFFICIAL STORE INFO</span><h3>Starter Pack</h3><p>The Meta store lists a Starter Pack add-on, but the listing does not provide a full block probability table.</p><p><a href="https://www.meta.com/experiences/hero-x-hero/25431670133092051/" target="_blank" rel="noopener">Meta game page ↗</a></p></div>
+  </div>
+  <div class="notice blue">Player-reported percentages are not guarantees. Official drop rates will only be labeled official when a developer source publishes them.</div>
+</section>
+<section id="calculator" class="view">
+  <div class="section-head"><div><div class="kicker">Value comparison</div><h2>Trade Calculator</h2><p>Enter your own estimated values to compare both sides.</p></div></div>
+  <div class="grid">
+    <div class="card"><h3>🟦 Your side</h3><div class="field"><label for="myItems">Items</label><input id="myItems" maxlength="120" placeholder="Example: Webrunner + adds"></div><div class="field"><label for="myValue">Estimated total value</label><input id="myValue" type="number" min="0" step="0.01" value="0"></div></div>
+    <div class="card"><h3>🟨 Their side</h3><div class="field"><label for="theirItems">Items</label><input id="theirItems" maxlength="120" placeholder="Example: Sandman"></div><div class="field"><label for="theirValue">Estimated total value</label><input id="theirValue" type="number" min="0" step="0.01" value="0"></div></div>
+  </div>
+  <div class="actions"><button class="btn primary" id="compareTrade">Compare Trade</button><button class="btn" id="clearTrade">Clear</button></div>
+  <div class="result" id="tradeResult" aria-live="polite">Enter both values, then choose Compare Trade.</div>
+  <p class="small">This calculator uses only the numbers you enter. A close result does not guarantee a fair trade.</p>
+</section>
+<section id="trading" class="view">
+  <div class="section-head"><div><div class="kicker">Local demo board</div><h2>Trading Board</h2><p>Post an example listing and reveal details with demo credits.</p></div><span class="tag unknown">THIS BROWSER ONLY</span></div>
+  <div class="notice red"><strong>Not multiplayer yet:</strong> listings are stored only in this browser. Other players and devices cannot see them. Never post personal contact information or passwords.</div>
+  <div class="card"><h3>Post a trade</h3><div class="row2"><div class="field"><label for="offerItem">Offering</label><input id="offerItem" maxlength="100" placeholder="What are you offering?"></div><div class="field"><label for="wantItem">Looking for</label><input id="wantItem" maxlength="100" placeholder="What do you want?"></div></div><div class="field"><label for="tradeNote">Extra note (optional)</label><input id="tradeNote" maxlength="140" placeholder="Example: open to fair offers"></div><button class="btn primary" id="postTrade">Post local listing</button><p class="small" id="postStatus" aria-live="polite"></p></div>
+  <div class="section-head"><div><h3>Listings</h3><p>Revealing one listing costs one demo credit.</p></div><button class="btn" id="refreshListings">Refresh</button></div><div id="listingList"></div>
+</section>
+<section id="profile" class="view">
+  <div class="section-head"><div><div class="kicker">Local player profile</div><h2>Profile & Daily Credit</h2><p>Your display name and demo credits stay in this browser.</p></div></div>
+  <div class="grid">
+    <div class="card"><h3>👤 Display name</h3><div class="field"><label for="displayName">Choose a display name</label><input id="displayName" maxlength="24" placeholder="Player"></div><button class="btn primary" id="saveProfile">Save display name</button><p class="small" id="profileStatus" aria-live="polite"></p></div>
+    <div class="card"><h3>💳 Demo credits</h3><div class="credit" id="creditCount">0</div><p>One credit can be claimed every 24 hours in this browser.</p><button class="btn gold" id="claimCredit">Claim daily credit</button><p class="small" id="creditTimer" aria-live="polite">Claim your first demo credit.</p></div>
+    <div class="card"><h3>🔒 Demo limitations</h3><p>This is not a real account. There is no email/password sign-in and no synchronization across devices.</p><p>Browser storage can be cleared or changed, so credits are not cheat-proof or transferable.</p></div>
+  </div>
+  <div class="notice">Real player accounts, shared trades, and secure daily credits require an adult-managed backend. This demo does not ask for or store passwords.</div>
+</section>
+<section id="scanner" class="view">
+  <div class="section-head"><div><div class="kicker">Update monitor</div><h2>🤖 Mechaman Scanner</h2><p>Tracks obtainable / hatchable Heroes, new Soul Cubes and Blocks, and newly announced drop chances.</p></div><span class="tag official">REVIEWED DEC 15, 2026</span></div>
+  <div class="notice blue"><strong>Scanner status:</strong> this page is a manually maintained report, not a live game feed. The ChatGPT scanner reminder does not automatically publish to GitHub.</div>
+  <div class="card"><span class="tag official">DEVELOPER POST · DEC 11, 2026</span><h3>⚡ Thunderlord Descends!</h3><p>The developer update index lists a Thunderlord announcement. A confirmed hatch method, related block, and drop chance are not established by the index.</p><p><strong>Hatch status:</strong> Unknown. <strong>Odds:</strong> Unknown.</p></div>
+  <div class="card" style="margin-top:12px"><span class="tag official">DEVELOPER POST · NOV 26, 2026</span><h3>🌋 Thanksgiving Treasure Hunt & New Lavahead Souls</h3><p>The developer update index lists new Lavahead Souls.</p><p><strong>Hatch method:</strong> Not confirmed by the index. <strong>Odds:</strong> Unknown.</p></div>
+  <div class="card" style="margin-top:12px"><span class="tag official">DEVELOPER POST · OCT 23, 2026</span><h3>Vessel Has Arrived</h3><p>The developer update index lists a Vessel announcement.</p><p><strong>Hatch method:</strong> Not confirmed by the index. <strong>Odds:</strong> Unknown.</p></div>
+  <div class="card" style="margin-top:12px"><span class="tag community">COMMUNITY REPORT · UNCONFIRMED</span><h3>Special Sorcerer Block estimates</h3><p>Community reports have mentioned 10% for Red and 30% for Rainbow special blocks. These are not developer-confirmed rates.</p></div>
+  <div class="card" style="margin-top:12px"><h3>Scanner rules</h3><ul><li>Only mark a Hero hatchable when its obtain / hatch method is confirmed.</li><li>Track new Soul Cubes and Soul Blocks.</li><li>Use official drop chances only when the developer publishes them.</li><li>Label community reports and rumors clearly.</li><li>Leave unknown odds unknown.</li><li><strong>Never track rarity changes.</strong></li></ul></div>
+  <div class="sources"><a href="https://queststoredb.com/game/hero-x-hero-25431670133092051/posts" target="_blank" rel="noopener">Developer update index ↗</a><a href="https://www.meta.com/experiences/hero-x-hero/25431670133092051/" target="_blank" rel="noopener">Official Meta game page ↗</a></div>
+</section>
+</main>
+<footer>HERO x HERO HUB is an unofficial fan-made community project and is not affiliated with or endorsed by SigmonVR or Meta. Game names and trademarks belong to their respective owners. Always verify information in-game or through official announcements.</footer>
+<script>
+(function(){
+"use strict";
+const KEY="hxh_hub_demo_v3";
+const heroes=[
+{name:"Webrunner",date:"July 31, 2026",post:"Webrunner Swings Into the City"},
+{name:"Wendigo Mechaman",date:"August 7, 2026",post:"Wendigo Mechaman is Here"},
+{name:"Sandman Souls",date:"September 4, 2026",post:"New Sandman Souls & More"},
+{name:"Sorcerer",date:"September 11, 2026",post:"Sorcerer Has Arrived"},
+{name:"Lavahead",date:"September 30, 2026",post:"Lavahead Awaits; new Souls later announced November 26"},
+{name:"Vessel",date:"October 23, 2026",post:"Vessel Has Arrived"},
+{name:"Thunderlord",date:"December 11, 2026",post:"Thunderlord Descends"}
+];
+let state={name:"Player",credits:0,nextCreditAt:0,listings:[],revealed:[]};
+const $=id=>document.getElementById(id);
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&typeof x==="object"){state.name=typeof x.name==="string"?x.name:"Player";state.credits=Math.max(0,Math.floor(Number(x.credits)||0));state.nextCreditAt=Number(x.nextCreditAt)||0;state.listings=Array.isArray(x.listings)?x.listings:[];state.revealed=Array.isArray(x.revealed)?x.revealed:[];}}catch(e){console.warn("Local demo data could not be read",e);}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.warn("Local demo data could not be saved",e);}}
+function show(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll("nav button[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));if(name==="profile")renderProfile();if(name==="trading")renderListings();window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll("nav button[data-view]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
+function renderHeroes(){const q=$("heroSearch").value.toLowerCase();const root=$("heroList");root.replaceChildren();const found=heroes.filter(h=>h.name.toLowerCase().includes(q));if(!found.length){const d=document.createElement("div");d.className="empty";d.textContent="No matching Heroes found.";root.append(d);return;}found.forEach(h=>{const row=document.createElement("div");row.className="item";const left=document.createElement("div");const title=document.createElement("h3");title.textContent=h.name;const p=document.createElement("p");p.textContent=h.post+" · "+h.date;const p2=document.createElement("p");p2.textContent="Hatch method: not confirmed by the update index.";left.append(title,p,p2);const right=document.createElement("div");right.className="right";const tag=document.createElement("span");tag.className="tag unknown";tag.textContent="RARITY UNVERIFIED";right.append(tag);row.append(left,right);root.append(row);});}
+$("heroSearch").addEventListener("input",renderHeroes);
+function format(ms){let s=Math.ceil(ms/1000);const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;return h+"h "+m+"m "+s+"s";}
+function renderProfile(){ $("displayName").value=state.name;$("creditCount").textContent=state.credits;const left=state.nextCreditAt-Date.now();if(left<=0){$("claimCredit").disabled=false;$("creditTimer").textContent=state.nextCreditAt===0?"Claim your first demo credit.":"Your next daily demo credit is ready.";}else{$("claimCredit").disabled=true;$("creditTimer").textContent="Next demo credit in "+format(left)+".";}}
+$("saveProfile").addEventListener("click",()=>{const name=$("displayName").value.trim().replace(/\s+/g," ").slice(0,24);if(!name){$("profileStatus").textContent="Enter a display name first.";return;}state.name=name;save();$("profileStatus").textContent="Display name saved in this browser.";renderListings();});
+$("claimCredit").addEventListener("click",()=>{if(Date.now()<state.nextCreditAt)return;state.credits++;state.nextCreditAt=Date.now()+86400000;save();renderProfile();});
+function renderListings(){const root=$("listingList");root.replaceChildren();if(!state.listings.length){const d=document.createElement("div");d.className="empty";d.textContent="No local listings yet. Post the first example trade above.";root.append(d);return;}state.listings.slice().reverse().forEach(item=>{const row=document.createElement("div");row.className="item";const info=document.createElement("div");const who=document.createElement("span");who.className="tag";who.textContent=item.owner||"Player";const title=document.createElement("h3");title.textContent="Trade listing";const date=document.createElement("p");date.textContent="Posted "+new Date(item.createdAt).toLocaleString();info.append(who,title,date);const isRevealed=state.revealed.includes(item.id);const details=document.createElement("p");details.textContent=isRevealed?("Offering: "+item.offer+" · Looking for: "+item.want+(item.note?" · "+item.note:"")):"Details hidden. Spend 1 demo credit to reveal.";info.append(details);const action=document.createElement("button");action.className="btn gold";action.textContent=isRevealed?"Revealed":"Reveal (1 credit)";action.disabled=isRevealed;action.addEventListener("click",()=>{if(state.credits<1){alert("You need a demo credit. Claim one in Profile.");return;}state.credits--;state.revealed.push(item.id);save();renderListings();renderProfile();});row.append(info,action);root.append(row);});}
+$("postTrade").addEventListener("click",()=>{const offer=$("offerItem").value.trim(),want=$("wantItem").value.trim(),note=$("tradeNote").value.trim();if(!offer||!want){$("postStatus").textContent="Fill in both Offering and Looking for.";return;}state.listings.push({id:Date.now()+"-"+Math.floor(Math.random()*100000),owner:state.name,offer:offer.slice(0,100),want:want.slice(0,100),note:note.slice(0,140),createdAt:Date.now()});save();$("offerItem").value="";$("wantItem").value="";$("tradeNote").value="";$("postStatus").textContent="Local listing created. Only this browser can see it.";renderListings();});
+$("refreshListings").addEventListener("click",renderListings);
+$("compareTrade").addEventListener("click",()=>{const a=Number($("myValue").value),b=Number($("theirValue").value);if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0){$("tradeResult").textContent="Enter valid values of zero or more.";return;}const diff=Math.abs(a-b),pct=Math.max(a,b)===0?0:diff/Math.max(a,b)*100;let message=pct<=10?"The values you entered are close.":a>b?"Your entered side is higher.":"Their entered side is higher.";const r=$("tradeResult");r.replaceChildren();const strong=document.createElement("strong");strong.textContent=message;const p1=document.createElement("p");p1.textContent="Your side: "+($("myItems").value.trim()||"Unspecified")+" ("+a+")";const p2=document.createElement("p");p2.textContent="Their side: "+($("theirItems").value.trim()||"Unspecified")+" ("+b+")";const p3=document.createElement("p");p3.textContent="Difference: "+diff.toFixed(2)+" ("+pct.toFixed(1)+"% of higher value).";r.append(strong,p1,p2,p3);});
+$("clearTrade").addEventListener("click",()=>{$("myItems").value="";$("theirItems").value="";$("myValue").value="0";$("theirValue").value="0";$("tradeResult").textContent="Enter both values, then choose Compare Trade.";});
+load();renderHeroes();renderProfile();renderListings();
+})();
+</script>
+</body>
+</html>
