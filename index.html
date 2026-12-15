@@ -9,10 +9,10 @@
 <link rel="shortcut icon" href="assets/favicon.ico">
 <style>
 :root{--bg:#07150f;--panel:#10291f;--panel2:#173829;--line:#527450;--cyan:#a8e5c0;--gold:#ffd27a;--muted:#c1d0c4;--white:#f7fbf4;--green:#8de0a8}
-*{box-sizing:border-box}body{margin:0;background-color:var(--bg);background-image:linear-gradient(rgba(4,15,12,.57),rgba(4,15,12,.72)),url("assets/christmas-city.webp");background-position:center top;background-size:cover;background-attachment:fixed;background-repeat:no-repeat;color:var(--white);font:15px/1.55 system-ui,Segoe UI,Arial,sans-serif}body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.24;background-image:radial-gradient(circle,#fff 1px,transparent 1.8px),radial-gradient(circle,#e4f7eb 1px,transparent 1.8px);background-size:113px 127px,173px 191px;background-position:13px 9px,61px 39px}header,main,footer{position:relative;z-index:1}
+*{box-sizing:border-box}body{margin:0;background-color:var(--bg);background-image:linear-gradient(rgba(4,15,12,.57),rgba(4,15,12,.72)),url("assets/christmas-city.webp");background-position:center top;background-size:cover;background-attachment:fixed;background-repeat:no-repeat;color:var(--white);font:15px/1.55 system-ui,Segoe UI,Arial,sans-serif}body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.22;background-image:radial-gradient(circle,#fff 1px,transparent 1.8px),radial-gradient(circle,#e4f7eb 1px,transparent 1.8px);background-size:113px 127px,173px 191px;background-position:13px 9px,61px 39px;animation:snowfall 46s linear infinite}header,main,footer{position:relative;z-index:1}
 header{position:sticky;top:0;z-index:5;background:rgba(7,24,17,.92);border-bottom:2px solid #8a6939;backdrop-filter:blur(12px)}header:after{content:"";display:block;height:4px;background:linear-gradient(90deg,#b52e38 0 12%,#e8c66c 12% 24%,#28784a 24% 38%,#b52e38 38% 51%,#e8c66c 51% 64%,#28784a 64% 78%,#b52e38 78% 90%,#e8c66c 90%)}
 .top{max-width:1160px;margin:auto;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;object-fit:cover;border-radius:12px;border:2px solid #a98b4d;background:#102239}.brand strong{letter-spacing:1.4px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;object-fit:cover;border-radius:12px;border:2px solid #a98b4d;background:#102239}.brand strong{letter-spacing:1.4px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}.brand small:after{content:"  •  WINTER CITY EDITION";color:#ffd27a;font-weight:850}
 nav{display:flex;gap:6px;flex-wrap:wrap}button{cursor:pointer;font:inherit}nav button,.btn{color:var(--white);background:linear-gradient(145deg,#173d2b,#10271d);border:1px solid #597b55;padding:8px 11px;border-radius:9px;font-weight:650}nav button:hover,.btn:hover{border-color:var(--gold)}nav button.active{background:linear-gradient(145deg,#1c7044,#8d2833);border-color:#e2c16e}
 main{max-width:1160px;margin:26px auto;padding:0 18px 50px}.view{display:none}.view.active{display:block}
 .hero{padding:30px;border:1px solid #8b7545;border-radius:19px;background:linear-gradient(115deg,rgba(12,48,31,.96),rgba(20,49,40,.96) 64%,rgba(91,37,33,.94));display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:center}
@@ -31,6 +31,7 @@ footer{border-top:1px solid var(--line);padding:23px 18px;text-align:center;colo
 @media(max-width:580px){.grid,.stats,.row2{grid-template-columns:1fr}.top{padding:12px}nav{width:100%}nav button{flex:1 1 30%;font-size:12px;padding:8px 5px}.item{align-items:flex-start;flex-direction:column}.right{text-align:left}}
 
 
+@keyframes snowfall{from{background-position:13px 9px,61px 39px}to{background-position:13px 640px,61px 820px}}
 /* Shared Christmas finish across every page */
 a{color:#d9f0c7;text-decoration-color:#8eb77a;text-underline-offset:3px}
 a:hover{color:#ffe6a7}
