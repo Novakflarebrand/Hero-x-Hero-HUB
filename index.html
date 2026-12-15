@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1528">
+<meta name="theme-color" content="#10291f">
 <title>HERO x HERO HUB</title>
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="shortcut icon" href="assets/favicon.ico">
@@ -30,17 +30,40 @@ footer{border-top:1px solid var(--line);padding:23px 18px;text-align:center;colo
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-art{justify-self:start}}
 @media(max-width:580px){.grid,.stats,.row2{grid-template-columns:1fr}.top{padding:12px}nav{width:100%}nav button{flex:1 1 30%;font-size:12px;padding:8px 5px}.item{align-items:flex-start;flex-direction:column}.right{text-align:left}}
 
-/* Holiday city makeover: real HERO x HERO city screenshot with fan-made seasonal decorations */
-.winter-city{position:relative;isolation:isolate;overflow:hidden;min-height:235px;margin:18px 0 22px;border:1px solid #8b7046;border-radius:16px;background:#10243a}
-.winter-city img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:0;filter:saturate(.86) brightness(.76)}
-.winter-city:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,17,31,.9),rgba(7,24,39,.42) 58%,rgba(8,20,32,.15)),radial-gradient(ellipse at 15% 0%,rgba(255,255,255,.16),transparent 48%)}
-.winter-city:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background-image:radial-gradient(circle,#fff 1.2px,transparent 1.8px),radial-gradient(circle,#dff7ff 1px,transparent 1.7px),radial-gradient(circle,#ffd78b 2px,transparent 3px);background-size:73px 67px,113px 91px,145px 100px;background-position:12px 8px,42px 28px,20px 13px;opacity:.72}
-.winter-copy{position:relative;z-index:3;max-width:560px;padding:27px 25px;color:#fff}
-.winter-copy .kicker{color:#bdefff}.winter-copy h2{font-size:clamp(24px,4vw,34px);margin:5px 0}.winter-copy p{color:#e3f0fa;margin:5px 0}
-.winter-garland{height:16px;margin:-3px 18px 0;border-top:3px solid #32744d;border-radius:0 0 50% 50%;position:relative;filter:drop-shadow(0 2px 2px #08111b)}
-.winter-garland:after{content:"";position:absolute;left:4%;right:4%;top:-7px;height:8px;background:radial-gradient(circle at 4% 50%,#ffdb83 0 3px,transparent 4px),radial-gradient(circle at 18% 50%,#e85d5d 0 3px,transparent 4px),radial-gradient(circle at 32% 50%,#fff0c4 0 3px,transparent 4px),radial-gradient(circle at 46% 50%,#65d5a1 0 3px,transparent 4px),radial-gradient(circle at 60% 50%,#ffdb83 0 3px,transparent 4px),radial-gradient(circle at 74% 50%,#e85d5d 0 3px,transparent 4px),radial-gradient(circle at 88% 50%,#fff0c4 0 3px,transparent 4px)}
-.winter-label{display:inline-block;padding:5px 9px;border:1px solid #9b7846;border-radius:999px;background:#193c35;color:#d6ffe4;font-size:10px;font-weight:850;letter-spacing:1px}
-@media(max-width:580px){.winter-city{min-height:215px}.winter-copy{padding:23px 18px}}
+
+/* Shared Christmas finish across every page */
+a{color:#d9f0c7;text-decoration-color:#8eb77a;text-underline-offset:3px}
+a:hover{color:#ffe6a7}
+button,.btn{transition:transform .16s ease,border-color .16s ease,filter .16s ease,box-shadow .16s ease}
+button:hover,.btn:hover{filter:brightness(1.13);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+button:active,.btn:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #f4d27d;outline-offset:3px}
+main:before{content:"";display:block;height:10px;margin:0 4px 17px;border-radius:12px;border-bottom:2px solid #34734b;background:radial-gradient(circle at 8px 4px,#ffe08a 0 3px,transparent 3.7px),radial-gradient(circle at 24px 4px,#e45e5e 0 3px,transparent 3.7px),radial-gradient(circle at 40px 4px,#85d99d 0 3px,transparent 3.7px);background-size:48px 8px;background-repeat:repeat-x;filter:drop-shadow(0 2px 3px #06150d)}
+.view.active{animation:holidayFade .22s ease-out}
+@keyframes holidayFade{from{opacity:.84;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.hero,.card,.stat,.notice,.item,.result,.empty{backdrop-filter:blur(3px)}
+.hero{position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.hero:before,.card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#b52e38 0 18%,#e8c66c 18% 34%,#28784a 34% 52%,#e8c66c 52% 68%,#b52e38 68% 84%,#28784a 84%)}
+.hero:after{content:"";position:absolute;top:11px;right:14px;width:7px;height:7px;border-radius:50%;background:#f8d77e;box-shadow:-17px 0 0 #df6262,-34px 0 0 #72c58a;opacity:.9}
+.card{position:relative;overflow:hidden;box-shadow:0 9px 24px rgba(0,0,0,.24)}
+.card p{color:#e0e8d9}
+.section-head{position:relative;padding-bottom:13px;border-bottom:1px solid rgba(217,193,125,.35)}
+.section-head:after{content:"";position:absolute;left:0;bottom:-2px;width:min(190px,48%);height:7px;background:radial-gradient(circle at 5px 3px,#f6d47d 0 3px,transparent 3.8px),radial-gradient(circle at 21px 3px,#d85858 0 3px,transparent 3.8px),radial-gradient(circle at 37px 3px,#71cc8e 0 3px,transparent 3.8px);background-size:48px 7px;background-repeat:repeat-x}
+.section-head h2{color:#fff1cc;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.kicker{color:#b9edc1;text-shadow:0 1px 5px rgba(0,0,0,.55)}
+.lead{color:#f0f4e9}
+.feature-image{border-color:#987b48;box-shadow:0 3px 12px rgba(0,0,0,.28)}
+.stat b,.credit{color:#ffdb88;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.tag{background:#1d3b2b;border-color:#597b55;color:#e6f2db}
+.tag.unknown{background:#4c3922;border-color:#a27d43;color:#ffe0a0}
+input,textarea,select{background:rgba(5,23,16,.95);border-color:#68815a}
+input:focus,textarea:focus,select:focus{border-color:#e6c875;box-shadow:0 0 0 2px rgba(230,200,117,.18);outline:none}
+.item{box-shadow:0 5px 15px rgba(0,0,0,.18)}
+.empty{background:rgba(8,29,21,.92);border-color:#9a8051}
+.sources a{color:#f4e6c0;background:linear-gradient(145deg,rgba(25,72,47,.96),rgba(77,35,35,.94));border-color:#876d43}
+footer{background:rgba(5,19,13,.8);border-top:2px solid #806a3e;box-shadow:0 -6px 20px rgba(0,0,0,.14)}
+@media(max-width:580px){main:before{margin-bottom:12px}.hero{padding:21px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -96,8 +119,8 @@ footer{border-top:1px solid var(--line);padding:23px 18px;text-align:center;colo
 <section id="calculator" class="view">
   <div class="section-head"><div><div class="kicker">Value comparison</div><h2>Trade Calculator</h2><p>Enter your own estimated values to compare both sides.</p></div></div>
   <div class="grid">
-    <div class="card"><h3>🟦 Your side</h3><div class="field"><label for="myItems">Items</label><input id="myItems" maxlength="120" placeholder="Example: Webrunner + adds"></div><div class="field"><label for="myValue">Estimated total value</label><input id="myValue" type="number" min="0" step="0.01" value="0"></div></div>
-    <div class="card"><h3>🟨 Their side</h3><div class="field"><label for="theirItems">Items</label><input id="theirItems" maxlength="120" placeholder="Example: Sandman"></div><div class="field"><label for="theirValue">Estimated total value</label><input id="theirValue" type="number" min="0" step="0.01" value="0"></div></div>
+    <div class="card"><h3>Your side</h3><div class="field"><label for="myItems">Items</label><input id="myItems" maxlength="120" placeholder="Example: Webrunner + adds"></div><div class="field"><label for="myValue">Estimated total value</label><input id="myValue" type="number" min="0" step="0.01" value="0"></div></div>
+    <div class="card"><h3>Their side</h3><div class="field"><label for="theirItems">Items</label><input id="theirItems" maxlength="120" placeholder="Example: Sandman"></div><div class="field"><label for="theirValue">Estimated total value</label><input id="theirValue" type="number" min="0" step="0.01" value="0"></div></div>
   </div>
   <div class="actions"><button class="btn primary" id="compareTrade">Compare Trade</button><button class="btn" id="clearTrade">Clear</button></div>
   <div class="result" id="tradeResult" aria-live="polite">Enter both values, then choose Compare Trade.</div>
@@ -112,10 +135,10 @@ footer{border-top:1px solid var(--line);padding:23px 18px;text-align:center;colo
 <section id="profile" class="view">
   <div class="section-head"><div><div class="kicker">Player identity</div><h2>Player ID & Daily Credit</h2><p>Use your Meta username as your preferred Player ID, or keep your generated HXH ID.</p></div><span class="tag community">GUEST MODE</span></div>
   <div class="grid">
-    <div class="card"><h3>🪪 Your Player ID</h3><div class="credit" id="playerId" style="font-size:23px;letter-spacing:1px;overflow-wrap:anywhere">HXH-LOADING</div><p id="playerIdType">Generated guest ID</p><button class="btn" id="copyPlayerId">Copy Player ID</button><p class="small" id="playerIdStatus" aria-live="polite"></p></div>
-    <div class="card"><h3>🌐 Meta username (preferred)</h3><div class="field"><label for="metaUsername">Meta username</label><input id="metaUsername" maxlength="30" placeholder="YourMetaUsername" autocomplete="off" autocapitalize="off"></div><button class="btn primary" id="saveMetaUsername">Use Meta username</button><button class="btn" id="useGuestId" style="margin-top:8px">Use generated HXH ID instead</button><p class="small" id="metaStatus" aria-live="polite"></p></div>
+    <div class="card"><h3>Your Player ID</h3><div class="credit" id="playerId" style="font-size:23px;letter-spacing:1px;overflow-wrap:anywhere">HXH-LOADING</div><p id="playerIdType">Generated guest ID</p><button class="btn" id="copyPlayerId">Copy Player ID</button><p class="small" id="playerIdStatus" aria-live="polite"></p></div>
+    <div class="card"><h3>Meta username (preferred)</h3><div class="field"><label for="metaUsername">Meta username</label><input id="metaUsername" maxlength="30" placeholder="YourMetaUsername" autocomplete="off" autocapitalize="off"></div><button class="btn primary" id="saveMetaUsername">Use Meta username</button><button class="btn" id="useGuestId" style="margin-top:8px">Use generated HXH ID instead</button><p class="small" id="metaStatus" aria-live="polite"></p></div>
     <div class="card"><h3>Display name</h3><div class="field"><label for="displayName">Choose a nickname</label><input id="displayName" maxlength="24" placeholder="Player"></div><button class="btn primary" id="saveProfile">Save nickname</button><p class="small" id="profileStatus" aria-live="polite"></p></div>
-    <div class="card"><h3>💳 Demo credits</h3><div class="credit" id="creditCount">0</div><p>One demo credit can be claimed every 24 hours in this browser.</p><button class="btn gold" id="claimCredit">Claim daily credit</button><p class="small" id="creditTimer" aria-live="polite">Claim your first demo credit.</p></div>
+    <div class="card"><h3>Demo credits</h3><div class="credit" id="creditCount">0</div><p>One demo credit can be claimed every 24 hours in this browser.</p><button class="btn gold" id="claimCredit">Claim daily credit</button><p class="small" id="creditTimer" aria-live="polite">Claim your first demo credit.</p></div>
   </div>
   <div class="notice blue"><strong>Important:</strong> a Meta username is only a Player ID label. Typing one does not verify ownership or sign you into Meta. Never enter your Meta password here. Your generated HXH ID remains available as a fallback.</div>
   <div class="notice">This is still a local guest profile, not a real login. It stays in this browser and does not sync across devices. Real accounts require an age-eligible authentication service; we won't pretend a username alone is secure sign-in.</div>
@@ -123,7 +146,7 @@ footer{border-top:1px solid var(--line);padding:23px 18px;text-align:center;colo
 <section id="scanner" class="view">
   <div class="section-head"><div><div class="kicker">Update monitor</div><h2>Mechaman Scanner</h2><p>Tracks Heroes confirmed obtainable by opening Soul Blocks, new Soul Cubes and Blocks, and newly announced drop chances.</p></div><span class="tag official">REVIEWED DEC 15, 2026</span></div>
   <div class="notice blue"><strong>Scanner status:</strong> GitHub Actions checks the public developer-post index daily. New posts are flagged for review; a post announcement alone does not prove a Hero can be obtained by opening a Soul Block.</div>
-  <div class="card" style="margin-bottom:12px"><h3>📡 Automatic developer-post feed</h3><p class="small">New announcements are detected automatically. The publication date is kept separate from the date the scanner first sees a post. Every new entry needs review for Soul Block availability, new Blocks, or published odds.</p><div id="automaticFeed"><p class="small">The automatic feed will appear after the first successful scan.</p></div><p id="scannerCheckedAt" class="small"></p></div>
+  <div class="card" style="margin-bottom:12px"><h3>Automatic developer-post feed</h3><p class="small">New announcements are detected automatically. The publication date is kept separate from the date the scanner first sees a post. Every new entry needs review for Soul Block availability, new Blocks, or published odds.</p><div id="automaticFeed"><p class="small">The automatic feed will appear after the first successful scan.</p></div><p id="scannerCheckedAt" class="small"></p></div>
   <div class="card"><span class="tag official">DEVELOPER POST · DEC 11, 2026</span><h3>Thunderlord Descends!</h3><p>The developer update index lists a Thunderlord announcement. A confirmed Soul Block source and drop chance are not established by the index.</p><p><strong>Available from opening a block:</strong> Unknown. <strong>Odds:</strong> Unknown.</p></div>
   <div class="card" style="margin-top:12px"><span class="tag official">DEVELOPER POST · NOV 26, 2026</span><h3>Thanksgiving Treasure Hunt & New Lavahead Souls</h3><p>The developer update index lists new Lavahead Souls.</p><p><strong>Opening source:</strong> Not confirmed by the index. <strong>Odds:</strong> Unknown.</p></div>
   <div class="card" style="margin-top:12px"><span class="tag official">DEVELOPER POST · OCT 23, 2026</span><h3>Vessel Has Arrived</h3><p>The developer update index lists a Vessel announcement.</p><p><strong>Opening source:</strong> Not confirmed by the index. <strong>Odds:</strong> Unknown.</p></div>
