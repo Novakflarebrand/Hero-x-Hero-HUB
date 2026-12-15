@@ -76,15 +76,15 @@ footer{background:rgba(5,19,13,.8);border-top:2px solid #806a3e;box-shadow:0 -6p
 </div></header>
 <main>
 <section id="home" class="view active">
-  <div class="hero"><div><div class="kicker">Your community companion</div><h1>HERO x HERO HUB</h1><p class="lead">Explore Hero announcements, check what is known about Soul Blocks, compare trade values, and try the local trading-board demo.</p><div class="actions"><button class="btn primary" data-go="heroes">Explore Heroes</button><button class="btn" data-go="calculator">Calculate a Trade</button></div></div><div class="hero-art"><img src="https://d16qp92u5x17m8.cloudfront.net/27402.webp8i8p1780160971.webp?quality=80&amp;type=jpg&amp;width=1568" alt="Official HERO x HERO promotional artwork"><strong>Collect. Compare. Trade.</strong><p class="small">HERO x HERO promotional artwork</p></div></div>
+  <div class="hero"><div><div class="kicker">Your community companion</div><h1>HERO x HERO HUB</h1><p class="lead">Explore Hero announcements, check what is known about Soul Blocks, compare trade values, and try the local trading-board demo.</p><div class="actions"><button class="btn primary" data-go="heroes">Explore Heroes</button><button class="btn" data-go="calculator">Calculate a Trade</button></div></div><div class="hero-art"><img fetchpriority="high" decoding="async" src="https://d16qp92u5x17m8.cloudfront.net/27402.webp8i8p1780160971.webp?quality=80&amp;type=jpg&amp;width=1568" alt="Official HERO x HERO promotional artwork"><strong>Collect. Compare. Trade.</strong><p class="small">HERO x HERO promotional artwork</p></div></div>
   <div class="stats"><div class="stat"><b>30+</b><span>Unique Hero Souls stated on the <a href="https://www.meta.com/experiences/hero-x-hero/25431670133092051/" target="_blank" rel="noopener">Meta game page</a></span></div><div class="stat"><b>2</b><span>Community-reported special-block estimates</span></div><div class="stat"><b id="homeCollectionCount">0 / 11</b><span>Tracked names collected in this browser</span></div></div>
   <div class="notice blue"><strong>Data honesty:</strong> public update posts confirm announcements, but not a complete official roster, fixed rarities, or verified block odds. Unknown information stays marked unknown.</div>
   <div class="section-head"><div><h2>Hub features</h2><p>Choose a section to get started.</p></div></div>
   <div class="grid">
-    <div class="card"><img class="feature-image" src="https://d16qp92u5x17m8.cloudfront.net/27402.webp8i8p1780160971.webp?quality=80&amp;type=jpg&amp;width=1568" alt="Official HERO x HERO superhero promotional artwork"><h3>Hero Directory</h3><p>See named Hero releases. Rarity and Soul Block opening source are marked unverified until supported.</p><button class="btn" data-go="heroes">Open Heroes</button></div>
+    <div class="card"><img loading="lazy" decoding="async" class="feature-image" src="https://d16qp92u5x17m8.cloudfront.net/27402.webp8i8p1780160971.webp?quality=80&amp;type=jpg&amp;width=1568" alt="Official HERO x HERO superhero promotional artwork"><h3>Hero Directory</h3><p>See named Hero releases. Rarity and Soul Block opening source are marked unverified until supported.</p><button class="btn" data-go="heroes">Open Heroes</button></div>
     <div class="card"><img class="feature-image" src="https://queststoredb.com/media/post/1546938523442962.jpg" alt="HERO x HERO artwork showing four colored Soul icons"><h3>Soul Block Info</h3><p>Keep official details separate from player-reported estimates.</p><button class="btn" data-go="blocks">Open Soul Blocks</button></div>
     <div class="card"><h3>Trade Calculator</h3><p>Compare values you enter. These are not official game prices.</p><button class="btn" data-go="calculator">Compare values</button></div>
-    <div class="card"><img class="feature-image" src="https://scontent-iad6-1.oculuscdn.com/v/t64.5771-25/499619078_1266674534791534_1559005892537945718_n.webp?_nc_cat=100&amp;_nc_ht=scontent-iad6-1.oculuscdn.com&amp;_nc_oc=Adr_Ogmmkv0Ox-quTze05-J25fub6-QedStijKtOm5Q7Y3eWD_JeYa86Cp7XO2nkPcA&amp;_nc_ohc=HXTwry-0ivwQ7kNvwGQ-txJ&amp;_nc_sid=6e7a0a&amp;_nc_ss=7c20f&amp;_nc_zt=23&amp;ccb=1-7&amp;oe=6A54B631&amp;oh=00_AQCpSnDP9-apkiCeWrkBeveJF5XZlwEgmIyJl02pjjyOWw&amp;stp=dst-webp_s1440x1440" alt="HERO x HERO in-game city plaza screenshot"><h3>Trading Board</h3><p>Create example listings and reveal them with demo credits.</p><button class="btn" data-go="trading">Open board</button></div>
+    <div class="card"><img class="feature-image" src="https://static2.vrdb.app/images/c6a9a8c3-eaf8-42b2-8093-8587703fc353.webp" alt="HERO x HERO in-game city plaza screenshot"><h3>Trading Board</h3><p>Create example listings and reveal them with demo credits.</p><button class="btn" data-go="trading">Open board</button></div>
     <div class="card"><h3>Player Profile</h3><p>Set a display name and claim one local demo credit every 24 hours.</p><button class="btn" data-go="profile">Open profile</button></div>
     <div class="card"><img class="feature-image" src="https://d16qp92u5x17m8.cloudfront.net/27402.png2mtg1782392655.png?quality=80&amp;type=jpg&amp;width=1200" alt="HERO x HERO Wendigo-themed promotional artwork"><h3>Mechaman Scanner</h3><p>Read update notes and see what is still unknown about opening Soul Blocks.</p><button class="btn" data-go="scanner">View scan report</button></div>
   </div>
@@ -198,21 +198,34 @@ async function loadAutomaticFeed(){
   root.replaceChildren();
   const fresh=Array.isArray(feed.new_posts)?feed.new_posts:[];
   const posts=fresh.length?fresh:(Array.isArray(feed.recent_posts)?feed.recent_posts.slice(0,5):[]);
-  if(!posts.length){const empty=document.createElement("p");empty.className="small";empty.textContent="No developer posts are listed in the latest scan.";root.append(empty);}
+  const summary=document.createElement("p");
+  summary.className="small";
+  summary.textContent=fresh.length
+   ?("The scanner found "+fresh.length+" new developer-post link(s). Review them to see whether they concern new Heroes, Soul Blocks, or official odds.")
+   :"No new developer-post links were detected since the previous successful scan. This checks the public post index, not every in-game change.";
+  root.append(summary);
+  if(!posts.length){const empty=document.createElement("p");empty.className="empty";empty.textContent="No developer posts are listed in the latest scan.";root.append(empty);}
   posts.forEach(post=>{
    const row=document.createElement("div");row.className="item";
    const info=document.createElement("div");
-   const tag=document.createElement("span");tag.className="tag "+(fresh.length?"community":"official");tag.textContent=fresh.length?"NEW POST · REVIEW NEEDED":"DEVELOPER POST";
+   const tag=document.createElement("span");tag.className="tag official";tag.textContent=fresh.length?"NEW OFFICIAL POST · REVIEW NEEDED":"OFFICIAL DEVELOPER POST";
    const title=document.createElement("h3");title.textContent=post.title||"Untitled developer post";
-   const date=document.createElement("p");date.textContent=post.first_seen_on?("First detected: "+post.first_seen_on):"Listed in developer-post feed";
+   const date=document.createElement("p");date.className="small";
+   date.textContent=post.first_seen_on?("First detected by scanner: "+post.first_seen_on):"Listed in the public developer-post index; publication date is not supplied in this feed.";
    info.append(tag,title,date);
-   const link=document.createElement("a");link.href=post.url||"https://queststoredb.com/game/hero-x-hero-25431670133092051/posts";link.target="_blank";link.rel="noopener";link.textContent="Open source ↗";
+   const link=document.createElement("a");
+   let safeUrl="https://queststoredb.com/game/hero-x-hero-25431670133092051/posts";
+   try{const candidate=new URL(post.url||safeUrl);if(candidate.protocol==="https:"&&["queststoredb.com","www.oculus.com","oculus.com","meta.com","www.meta.com"].includes(candidate.hostname))safeUrl=candidate.href;}catch(e){}
+   link.href=safeUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open source ↗";
    row.append(info,link);root.append(row);
   });
-  if(fresh.length){const note=document.createElement("p");note.className="small";note.textContent="New posts are not automatically classified as Heroes obtainable from opened Soul Blocks. That must be confirmed from the announcement.";root.append(note);}
-  $("scannerCheckedAt").textContent=feed.checked_at_utc?("Last automatic scan: "+new Date(feed.checked_at_utc).toLocaleString()):"";
+  const note=document.createElement("p");note.className="small";
+  note.textContent="The scanner detects developer-post links only. A post must be reviewed before marking a Hero as obtainable by opening Soul Blocks or recording any drop chance. A first-detected date is not the same as a publication date.";
+  root.append(note);
+  $("scannerCheckedAt").textContent=feed.checked_at_utc?("Last successful scan: "+new Date(feed.checked_at_utc).toLocaleString()):"Scan time unavailable.";
  }catch(e){
-  root.replaceChildren();const msg=document.createElement("p");msg.className="small";msg.textContent="Automatic feed has not completed its first scan yet. The manual report below is still available.";root.append(msg);
+  root.replaceChildren();const msg=document.createElement("p");msg.className="small";msg.textContent="The automatic feed could not be loaded. The dated manual notes and source links below are still available.";root.append(msg);
+  $("scannerCheckedAt").textContent="Automatic feed unavailable.";
  }
 }
 function renderHeroes(){
