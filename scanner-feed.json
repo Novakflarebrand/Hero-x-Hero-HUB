@@ -1,0 +1,51 @@
+{
+  "source_name": "Quest Store DB developer-post index",
+  "source_url": "https://queststoredb.com/game/hero-x-hero-25431670133092051/posts",
+  "status": "baseline",
+  "checked_at_utc": "2026-12-15T17:01:34+00:00",
+  "post_count": 28,
+  "new_posts": [],
+  "recent_posts": [
+    {
+      "id": "1008484141920973",
+      "title": "⚡ THUNDERLORD DESCENDS!",
+      "url": "https://www.oculus.com/experiences/quest/developer-post/1008484141920973/"
+    },
+    {
+      "id": "1369008591891156",
+      "title": "⚔️BATTLE HUB IS HERE! PVP, LEADERBOARDS & REWARDS!",
+      "url": "https://www.oculus.com/experiences/quest/developer-post/1369008591891156/"
+    },
+    {
+      "id": "2265298400999853",
+      "title": "🦃 THANKSGIVING TREASURE HUNT & NEW LAVAHEAD SOULS!",
+      "url": "https://www.oculus.com/experiences/quest/developer-post/2265298400999853/"
+    },
+    {
+      "id": "3690149681151893",
+      "title": "🔥 ABILITY MASTERY, SOUL RECYCLER & HERO BALANCE!",
+      "url": "https://www.oculus.com/experiences/quest/developer-post/3690149681151893/"
+    },
+    {
+      "id": "1648443286725850",
+      "title": "👹 NEW BOSS: THE FALLEN HAS ARRIVED!",
+      "url": "https://www.oculus.com/experiences/quest/developer-post/1648443286725850/"
+    },
+    {
+      "id": "1120617567225303",
+      "title": "🚀 NEW MAP DOJO TOWN & HALLOWEEN PHASE 3",
+      "url": "https://www.oculus.com/experiences/quest/developer-post/1120617567225303/"
+    },
+    {
+      "id": "1602653137484991",
+      "title": "👹 VESSEL HAS ARRIVED",
+      "url": "https://www.oculus.com/experiences/quest/developer-post/1602653137484991/"
+    },
+    {
+      "id": "4215261118772271",
+      "title": "🎃 HALLOWEEN EVENT: PHASE 1 BEGINS",
+      "url": "https://www.oculus.com/experiences/quest/developer-post/4215261118772271/"
+    }
+  ],
+  "note": "This feed detects developer announcements only. A new post must be reviewed to confirm whether it concerns Heroes obtainable by opening Soul Blocks, new Soul Blocks, or official drop chances. Unknown odds must remain unknown."
+}
