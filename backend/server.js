@@ -1,6 +1,7 @@
 "use strict";
 
 const crypto = require("node:crypto");
+const { cleanText, makePlayerId, hashToken, publicPlayer } = require("./lib");
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
