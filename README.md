@@ -13,6 +13,7 @@ An unofficial fan-made companion site for the Meta Quest game **HERO x HERO**.
 - Trade value calculator using values entered by the visitor.
 - Local demo trading board with free listing details.
 - Local guest profile with a generated HXH ID or an optional Meta username label.
+- JSON backup and transfer for local profile labels, collection progress, and trade listings.
 - Mechaman Scanner feed that displays developer-post updates detected by GitHub Actions.
 
 ## Mechaman Scanner
@@ -31,6 +32,7 @@ This is a static GitHub Pages site:
 - Guest IDs and Meta username labels are local profile identifiers, not verified sign-ins.
 - The website does not collect Meta passwords or email passwords.
 - Profiles, collection progress, and trade listings stay in the current browser.
+- Export/import can move a copy of that local data between browsers, but it does not create shared live listings.
 - The trading board is free to use; listing details are visible without an unlock system.
 - The trading board is not multiplayer and cannot share listings between visitors.
 - The 24-hour posting limit is stored in the visitor's browser and can be bypassed; it is a demo limit, not an abuse-proof restriction.
