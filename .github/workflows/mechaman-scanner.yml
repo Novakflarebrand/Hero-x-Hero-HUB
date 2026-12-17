@@ -38,5 +38,8 @@ jobs:
             echo "No scanner changes to save."
           else
             git commit -m "Refresh Mechaman Scanner feed"
+            # The website owner may commit while this scheduled scan is running.
+            # Rebase the scanner data commit on the latest main before pushing.
+            git pull --rebase origin main
             git push
           fi
