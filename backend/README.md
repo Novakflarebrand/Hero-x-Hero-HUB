@@ -39,6 +39,19 @@ Stores listing ID, owner player ID, display name snapshot, offered item, wanted 
 
 Never put the Atlas URI, database password, or API token in `index.html`, JavaScript shipped to browsers, GitHub commits, screenshots, or chat messages. Use the backend host's private environment-variable settings. Have a parent/guardian help with account, hosting, and billing settings.
 
+## Deploy with the included Render blueprint
+
+The repository includes `render.yaml` at its root so the API service settings do not need to be typed in manually.
+
+1. A parent/guardian or repository owner opens Render and connects this GitHub repository.
+2. Choose **New → Blueprint** and select this repository. Render reads the root `render.yaml` and proposes the `hxh-hub-api` web service.
+3. Before creating the service, add the private `MONGODB_URI` environment value in Render. Use the connection string for the existing Atlas cluster and the `hxh_hub` database. Never add it to GitHub.
+4. Confirm the other settings: `MONGODB_DB=hxh_hub` and `ALLOWED_ORIGINS=https://novakflarebrand.github.io`.
+5. Deploy, then check the service's `/api/health` endpoint. It should return JSON with `ok: true` and `database: "connected"`.
+6. Copy the deployed service's public base URL for the later website integration. Do not paste secrets into chat.
+
+The Render account/service creation and secret entry require the account owner. A free service may have availability or sleep limitations; check the current plan details before choosing it. The public site is not automatically wired to the API by this blueprint.
+
 ## API routes
 
 | Method | Route | Purpose |
