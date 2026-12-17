@@ -6,7 +6,7 @@ const { cleanText, makePlayerId, hashToken, publicPlayer } = require("./lib");
 
 test("cleanText rejects non-strings and removes control characters", () => {
   assert.equal(cleanText(null, 20), "");
-  assert.equal(cleanText("  hello\\u0000  world\\n", 30), "hello world");
+  assert.equal(cleanText("  hello\u0000  world\n", 30), "hello world");
 });
 
 test("cleanText normalizes whitespace and enforces maximum length", () => {
