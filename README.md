@@ -11,7 +11,7 @@ An unofficial fan-made companion site for the Meta Quest game **HERO x HERO**.
 - Hero directory with source labels and a browser-local collection checklist.
 - Soul Block information with official and community-reported details kept separate.
 - Trade value calculator using values entered by the visitor.
-- Local demo trading board with credit-based reveals.
+- Local demo trading board with free listing details (no credit-based reveals yet).
 - Local guest profile with a generated HXH ID or an optional Meta username label.
 - Mechaman Scanner feed that displays developer-post updates detected by GitHub Actions.
 
@@ -31,8 +31,9 @@ This is a static GitHub Pages site:
 - Guest IDs and Meta username labels are local profile identifiers, not verified sign-ins.
 - The website does not collect Meta passwords or email passwords.
 - Profiles, collection progress, credits, revealed listings, and trade listings stay in the current browser.
-- Local demo credits are not secure, transferable, or cheat-resistant.
+- The current trading board shows listing details for free; it does not implement credits or credit-based reveals.
 - The trading board is not multiplayer and cannot share listings between visitors.
+- The 24-hour posting limit is stored in the visitor's browser and can be bypassed; it is a demo limit, not an abuse-proof restriction.
 - Real accounts, shared data, and secure daily credits need an age-appropriate authentication and database service.
 
 ## Accuracy and attribution
