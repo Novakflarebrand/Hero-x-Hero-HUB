@@ -29,7 +29,7 @@ main{max-width:1160px;margin:26px auto;padding:0 18px 50px}.view{display:none}.v
 .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.5px;padding:4px 8px;border-radius:999px;border:1px solid #425c77;background:#253a54;color:#d9eaff}.tag.official{background:#174b32;border-color:#4e9560;color:#b7f1c5}.tag.community{background:#67302b;border-color:#a56c43;color:#ffe1a6}.tag.unknown{background:#382d20;border-color:#6c5432;color:#ffd38b}
 input,textarea,select{width:100%;padding:10px 11px;background:#081b13;color:var(--white);border:1px solid #58744d;border-radius:9px;font:inherit}label{display:block;color:#c5d4e4;font-size:13px;font-weight:650;margin-bottom:5px}.field{margin:10px 0}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.search{max-width:290px}
 .item{display:flex;justify-content:space-between;align-items:center;gap:14px;background:rgba(8,29,21,.95);border:1px solid #54714a;border-radius:12px;padding:13px 15px;margin:9px 0}.item p{margin:4px 0;color:var(--muted)}.right{text-align:right}.result{background:rgba(8,29,21,.95);border:1px solid #7e7845;border-radius:12px;padding:15px;margin-top:12px}.empty{text-align:center;padding:23px;color:var(--muted);border:1px dashed #3a5673;border-radius:12px}
-.player-id{font-size:37px;font-weight:850;color:var(--gold)}.small{font-size:12px;color:var(--muted)}.sources{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.sources a{padding:7px 10px;border:1px solid var(--line);background:#102239;border-radius:8px;text-decoration:none}
+.trade-calc-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.calc-item-list{display:grid;gap:8px;margin:12px 0}.calc-entry{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:1px solid #527450;border-radius:10px;background:rgba(4,20,14,.7)}.calc-entry p{margin:2px 0;color:var(--muted);font-size:12px}.calc-total{padding:12px;border-radius:10px;background:#0b2117;border:1px solid #8a6939;margin:10px 0 14px}.calc-total strong{color:var(--gold);font-size:20px}.calc-add{border-top:1px solid var(--line);padding-top:12px}.calc-add .btn{margin-top:5px}.calc-entry button{flex-shrink:0}@media(max-width:850px){.trade-calc-grid{grid-template-columns:1fr}}\n.player-id{font-size:37px;font-weight:850;color:var(--gold)}.small{font-size:12px;color:var(--muted)}.sources{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.sources a{padding:7px 10px;border:1px solid var(--line);background:#102239;border-radius:8px;text-decoration:none}
 footer{border-top:1px solid var(--line);padding:23px 18px;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}}
 @media(max-width:580px){.grid,.stats,.row2{grid-template-columns:1fr}.top{padding:12px}nav{width:100%}nav button{flex:1 1 30%;font-size:12px;padding:8px 5px}.item{align-items:flex-start;flex-direction:column}.right{text-align:left}}
@@ -152,14 +152,47 @@ footer{background:rgba(5,19,13,.8);border-top:2px solid #806a3e;box-shadow:0 -6p
   <div class="notice blue">Player-reported percentages and core-exchange details are not guarantees. Official drop rates will only be labeled official when a developer source publishes them. The September 4 community guide is historical coverage; check the in-game shop for current availability.</div>
 </section>
 <section id="calculator" class="view">
-  <div class="section-head"><div><div class="kicker">Value comparison</div><h2>Trade Calculator</h2><p>Enter your own estimated values to compare both sides.</p></div></div>
-  <div class="grid">
-    <div class="card"><h3>Your side</h3><div class="field"><label for="myItems">Items</label><input id="myItems" maxlength="120" placeholder="Example: Webrunner + adds"></div><div class="field"><label for="myValue">Estimated total value</label><input id="myValue" type="number" min="0" step="0.01" placeholder="Enter your estimate"></div></div>
-    <div class="card"><h3>Their side</h3><div class="field"><label for="theirItems">Items</label><input id="theirItems" maxlength="120" placeholder="Example: Sandman"></div><div class="field"><label for="theirValue">Estimated total value</label><input id="theirValue" type="number" min="0" step="0.01" placeholder="Enter their estimate"></div></div>
+  <div class="section-head"><div><div class="kicker">Reference-style calculator</div><h2>Trade Calculator</h2><p>Build both offers item by item, then estimate each player's Trade Tax.</p></div><span class="tag community">UP TO 6 ITEMS PER SIDE</span></div>
+  <div class="notice blue"><strong>How this version works:</strong> the reference's live price table is stored in its separate database, not in its page code. Until that price source is connected, enter each item's Trade Tax estimate yourself. The fee comparison follows the reference calculator's published thresholds; it does not invent item prices.</div>
+  <div class="grid trade-calc-grid">
+    <div class="card trade-side" data-side="you">
+      <h3>Your Offer</h3><div id="youCalcItems" class="calc-item-list"><p class="small">Nothing added yet.</p></div>
+      <div class="calc-total">Your Trade Tax total: <strong id="youCalcTotal">0</strong></div>
+      <div class="calc-add">
+        <div class="field"><label for="youCalcCategory">Category</label><select id="youCalcCategory"><option>Heroes</option><option>Soul Blocks</option><option>Items</option></select></div>
+        <div class="field"><label for="youCalcName">Item / Hero name</label><input id="youCalcName" maxlength="70" placeholder="e.g. Webrunner"></div>
+        <div class="row2">
+          <div class="field"><label for="youCalcRarity">Rarity / Block type</label><select id="youCalcRarity"><option>Common</option><option>Rare</option><option>Epic</option><option>Legendary</option><option>Standard</option><option>Premium</option><option>Shop Event</option><option>Wendigo</option><option>Sandman</option><option>Lavahead</option><option>OG</option></select></div>
+          <div class="field"><label for="youCalcLevel">Level (1–60)</label><input id="youCalcLevel" type="number" min="1" max="60" value="1"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="youCalcQty">Amount</label><input id="youCalcQty" type="number" min="1" max="999" value="1"></div>
+          <div class="field"><label for="youCalcTax">Trade Tax per item</label><input id="youCalcTax" type="number" min="0" step="1" placeholder="Estimate"></div>
+        </div>
+        <button class="btn primary" id="youCalcAdd">+ Add to Your Offer</button>
+      </div>
+    </div>
+    <div class="card trade-side" data-side="them">
+      <h3>Their Offer</h3><div id="themCalcItems" class="calc-item-list"><p class="small">Nothing added yet.</p></div>
+      <div class="calc-total">Their Trade Tax total: <strong id="themCalcTotal">0</strong></div>
+      <div class="calc-add">
+        <div class="field"><label for="themCalcCategory">Category</label><select id="themCalcCategory"><option>Heroes</option><option>Soul Blocks</option><option>Items</option></select></div>
+        <div class="field"><label for="themCalcName">Item / Hero name</label><input id="themCalcName" maxlength="70" placeholder="e.g. Sandman Fighter"></div>
+        <div class="row2">
+          <div class="field"><label for="themCalcRarity">Rarity / Block type</label><select id="themCalcRarity"><option>Common</option><option>Rare</option><option>Epic</option><option>Legendary</option><option>Standard</option><option>Premium</option><option>Shop Event</option><option>Wendigo</option><option>Sandman</option><option>Lavahead</option><option>OG</option></select></div>
+          <div class="field"><label for="themCalcLevel">Level (1–60)</label><input id="themCalcLevel" type="number" min="1" max="60" value="1"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="themCalcQty">Amount</label><input id="themCalcQty" type="number" min="1" max="999" value="1"></div>
+          <div class="field"><label for="themCalcTax">Trade Tax per item</label><input id="themCalcTax" type="number" min="0" step="1" placeholder="Estimate"></div>
+        </div>
+        <button class="btn primary" id="themCalcAdd">+ Add to Their Offer</button>
+      </div>
+    </div>
   </div>
-  <div class="actions"><button class="btn primary" id="compareTrade">Compare Trade</button><button class="btn" id="clearTrade">Clear</button></div>
-  <div class="result" id="tradeResult" aria-live="polite">Enter both values, then choose Compare Trade.</div>
-  <p class="small">This calculator uses only the numbers you enter. A close result does not guarantee a fair trade.</p>
+  <div class="actions"><button class="btn primary" id="compareTrade">Calculate Trade</button><button class="btn" id="clearTrade">Clear Both Offers</button></div>
+  <div class="result" id="tradeResult" aria-live="polite">Add items to both sides, then calculate the trade.</div>
+  <p class="small">Reference fee rules: below a 50% offer ratio = unequal warning; 50% to under 75% = normal fee; 75% or closer = 40% off both fees. Each player pays the fee on the other player's offer. These results are estimates, not a guarantee of game charges.</p>
 </section>
 <section id="trading" class="view">
   <div class="section-head"><div><div class="kicker">Local demo board</div><h2>Trading Board</h2><p>Post one trade every 24 hours. Viewing all listing details is free.</p></div><span class="tag unknown">THIS BROWSER ONLY</span></div>
@@ -318,8 +351,42 @@ function renderListings(){const root=$("listingList");root.replaceChildren();con
 $("postTrade").addEventListener("click",()=>{const offer=$("offerItem").value.trim(),want=$("wantItem").value.trim(),note=$("tradeNote").value.trim();if(!offer||!want){$("postStatus").textContent="Fill in both Offering and Looking for.";return;}let latestPostAt=state.lastTradePostAt;try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&Number.isFinite(Number(saved.lastTradePostAt)))latestPostAt=Math.max(latestPostAt,Number(saved.lastTradePostAt));}catch(e){}state.lastTradePostAt=latestPostAt;if(Date.now()-latestPostAt<86400000){updateTradePostStatus();$("postStatus").textContent="You have already used today’s free trade post.";return;}if(state.listings.length>=50){state.listings.sort((a,b)=>(Number(a.createdAt)||0)-(Number(b.createdAt)||0));state.listings.shift();}const now=Date.now();state.lastTradePostAt=now;state.listings.push({id:now+"-"+Math.floor(Math.random()*100000),owner:state.name,offer:offer.slice(0,100),want:want.slice(0,100),note:note.slice(0,140),createdAt:now});save();$("offerItem").value="";$("wantItem").value="";$("tradeNote").value="";$("postStatus").textContent="Trade posted. Your next free post is available in 24 hours.";renderListings();updateTradePostStatus();});
 $("refreshListings").addEventListener("click",renderListings);
 $("listingSearch").addEventListener("input",renderListings);
-$("compareTrade").addEventListener("click",()=>{const rawA=$("myValue").value.trim(),rawB=$("theirValue").value.trim();if(rawA===""||rawB===""){$("tradeResult").textContent="Enter a value for both sides before comparing.";return;}const a=Number(rawA),b=Number(rawB);if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0){$("tradeResult").textContent="Enter valid numbers of zero or more.";return;}const high=Math.max(a,b),diff=Math.abs(a-b),pct=high===0?0:diff/high*100;const message=a===b?"Exactly even by the values you entered.":pct<=10?"Close by the values you entered.":a>b?"Your entered side is higher.":"Their entered side is higher.";const fmt=n=>n.toLocaleString(undefined,{maximumFractionDigits:2});const r=$("tradeResult");r.replaceChildren();const strong=document.createElement("strong");strong.textContent=message;const p1=document.createElement("p");p1.textContent="Your side: "+($("myItems").value.trim()||"Unspecified")+" ("+fmt(a)+")";const p2=document.createElement("p");p2.textContent="Their side: "+($("theirItems").value.trim()||"Unspecified")+" ("+fmt(b)+")";const p3=document.createElement("p");p3.textContent="Difference: "+fmt(diff)+" ("+pct.toFixed(1)+"% of the higher value).";const note=document.createElement("p");note.className="small";note.textContent="This is only a comparison of your estimates, not an official trade value or guarantee.";r.append(strong,p1,p2,p3,note);});
-$("clearTrade").addEventListener("click",()=>{$("myItems").value="";$("theirItems").value="";$("myValue").value="";$("theirValue").value="";$("tradeResult").textContent="Enter both values, then choose Compare Trade.";});
+const calcOffers={you:[],them:[]};
+const fmtTax=n=>Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+function renderCalcSide(side){
+ const root=$(side+"CalcItems"),list=calcOffers[side];root.replaceChildren();
+ if(!list.length){const p=document.createElement("p");p.className="small";p.textContent="Nothing added yet.";root.append(p);}
+ list.forEach((it,i)=>{const row=document.createElement("div");row.className="calc-entry";const info=document.createElement("div");const name=document.createElement("strong");name.textContent=it.name;const meta=document.createElement("p");meta.textContent=it.category+" · "+it.rarity+" · Lv "+it.level+" · ×"+it.qty;const tax=document.createElement("p");tax.textContent="Estimated Trade Tax: "+fmtTax(it.tax*it.qty);info.append(name,meta,tax);const remove=document.createElement("button");remove.className="btn";remove.textContent="Remove";remove.setAttribute("aria-label","Remove "+it.name+" from "+(side==="you"?"your":"their")+" offer");remove.addEventListener("click",()=>{calcOffers[side].splice(i,1);renderCalcSide(side);});row.append(info,remove);root.append(row);});
+ const total=list.reduce((sum,it)=>sum+it.tax*it.qty,0);$(side+"CalcTotal").textContent=fmtTax(total);
+}
+function addCalcItem(side){
+ const prefix=side+"Calc",name=$(prefix+"Name").value.trim(),taxRaw=$(prefix+"Tax").value,qtyRaw=$(prefix+"Qty").value,levelRaw=$(prefix+"Level").value;
+ if(!name){$(prefix+"Name").focus();$("tradeResult").textContent="Enter an item or Hero name first.";return;}
+ if(taxRaw===""||!Number.isFinite(Number(taxRaw))||Number(taxRaw)<0){$(prefix+"Tax").focus();$("tradeResult").textContent="Enter a valid estimated Trade Tax of zero or more.";return;}
+ if(calcOffers[side].length>=6){$("tradeResult").textContent="The reference calculator allows up to 6 items on each side.";return;}
+ const qty=Math.min(999,Math.max(1,Math.round(Number(qtyRaw)||1))),level=Math.min(60,Math.max(1,Math.round(Number(levelRaw)||1)));
+ calcOffers[side].push({category:$(prefix+"Category").value,name:name.slice(0,70),rarity:$(prefix+"Rarity").value,level,qty,tax:Number(taxRaw)});
+ $(prefix+"Name").value="";$(prefix+"Tax").value="";$(prefix+"Qty").value="1";$(prefix+"Level").value="1";
+ renderCalcSide(side);$("tradeResult").textContent="Item added. Add more items or calculate the trade.";
+}
+$("youCalcAdd").addEventListener("click",()=>addCalcItem("you"));
+$("themCalcAdd").addEventListener("click",()=>addCalcItem("them"));
+$("compareTrade").addEventListener("click",()=>{
+ const you=calcOffers.you.reduce((sum,it)=>sum+it.tax*it.qty,0),them=calcOffers.them.reduce((sum,it)=>sum+it.tax*it.qty,0);
+ if(!calcOffers.you.length&&!calcOffers.them.length){$("tradeResult").textContent="Add at least one item before calculating.";return;}
+ const high=Math.max(you,them),ratio=high===0?1:Math.min(you,them)/high;
+ const status=high===0?"none":ratio<.50?"unequal":ratio>=.75?"discount":"normal";
+ const roundHalfUp=n=>Math.floor(n+.5),fee=n=>status==="discount"?roundHalfUp(n*.60):n;
+ const youPay=fee(them),theyPay=fee(you),r=$("tradeResult");r.replaceChildren();
+ const heading=document.createElement("strong");heading.textContent=({none:"NO FEE",unequal:"⚠️ UNEQUAL TRADE",normal:"FAIR TRADE",discount:"GREAT TRADE"})[status];
+ const explanation=document.createElement("p");explanation.textContent=({none:"Both offers have a Trade Tax of 0.",unequal:"One side is worth less than half of the other.",normal:"No discount applies to this trade.",discount:"Offers are close, so both fees are 40% off."})[status];
+ const totals=document.createElement("p");totals.textContent="Your offer: "+fmtTax(you)+" · Their offer: "+fmtTax(them);
+ const pay=document.createElement("p");pay.textContent="You pay: "+fmtTax(youPay)+" · They pay: "+fmtTax(theyPay);
+ const note=document.createElement("p");note.className="small";note.textContent="Each player pays the Trade Tax on the other player's offer. Item tax values were entered manually; confirm the final charge in-game.";
+ r.append(heading,explanation,totals,pay,note);
+});
+$("clearTrade").addEventListener("click",()=>{calcOffers.you=[];calcOffers.them=[];renderCalcSide("you");renderCalcSide("them");$("tradeResult").textContent="Add items to both sides, then calculate the trade.";});
+renderCalcSide("you");renderCalcSide("them");
 const christmasTarget=new Date(2026,11,25,0,0,0,0);
 function updateChristmasCountdown(){
  const remaining=Math.max(0,christmasTarget.getTime()-Date.now());
