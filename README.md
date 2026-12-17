@@ -16,6 +16,19 @@ An unofficial fan-made companion site for the Meta Quest game **HERO x HERO**.
 - JSON backup and transfer for local profile labels, collection progress, and trade listings.
 - Mechaman Scanner feed that displays developer-post updates detected by GitHub Actions.
 
+## MongoDB shared-board backend (prepared, not live yet)
+
+A Node.js API foundation now exists in `backend/` for shared guest profiles and trade listings. It is designed to use the existing MongoDB Atlas database `hxh_hub`:
+- Anonymous guest profiles use a generated Hub ID and a private random token; no email or Meta password is collected.
+- Only a token hash is stored in MongoDB.
+- Trade listings can be read publicly; creating and deleting listings requires the guest token.
+- The server enforces a 24-hour per-profile posting cooldown with an atomic database update.
+- Request limits, input limits, security headers, and an origin allowlist are included.
+
+**This backend is not deployed or connected to the public website yet.** GitHub Pages cannot run the Node.js API. A separate backend host and private environment variables for the Atlas connection string are still required. Until then, the website's trading board remains browser-local and is not shared between visitors.
+
+See [backend/README.md](backend/README.md) for setup, routes, and security notes. Never commit a real MongoDB URI, database password, or guest token. No credits or paid unlocks are used.
+
 ## Mechaman Scanner
 A GitHub Actions workflow checks the public Quest Store DB developer-post index daily:
 - Workflow: `.github/workflows/mechaman-scanner.yml`
