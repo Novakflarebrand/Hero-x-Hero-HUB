@@ -34,7 +34,7 @@ This is a static GitHub Pages site:
 - The trading board is free to use; listing details are visible without an unlock system.
 - The trading board is not multiplayer and cannot share listings between visitors.
 - The 24-hour posting limit is stored in the visitor's browser and can be bypassed; it is a demo limit, not an abuse-proof restriction.
-- Real accounts, shared data, and secure daily credits need an age-appropriate authentication and database service.
+- Real accounts and shared data require an age-appropriate authentication and database service.
 
 ## Accuracy and attribution
 The Meta store says HERO x HERO contains 30+ unique Hero Souls. The current directory is a **partial sourced list**, not a complete roster. Developer announcements and community references are labeled separately. No rarity is guessed; this project treats rarities as fixed.
