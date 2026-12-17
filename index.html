@@ -256,7 +256,7 @@ async function loadAutomaticFeed(){
   posts.forEach(post=>{
    const row=document.createElement("div");row.className="item";
    const info=document.createElement("div");
-   const tag=document.createElement("span");tag.className="tag official";tag.textContent=fresh.length?"NEW OFFICIAL POST · REVIEW NEEDED":"OFFICIAL DEVELOPER POST";
+   const tag=document.createElement("span");tag.className="tag official";tag.textContent=fresh.length?"NEW DEVELOPER POST LINK · REVIEW NEEDED":"DEVELOPER POST LINK";
    const title=document.createElement("h3");title.textContent=post.title||"Untitled developer post";
    const date=document.createElement("p");date.className="small";
    date.textContent=post.first_seen_on?("First detected by scanner: "+post.first_seen_on):"Listed in the public developer-post index; publication date is not supplied in this feed.";
@@ -268,7 +268,7 @@ async function loadAutomaticFeed(){
    row.append(info,link);root.append(row);
   });
   const note=document.createElement("p");note.className="small";
-  note.textContent="The scanner detects developer-post links only. A post must be reviewed before marking a Hero as obtainable by opening Soul Blocks or recording any drop chance. A first-detected date is not the same as a publication date.";
+  note.textContent="The scanner reads the public QuestStoreDB developer-post index, which is a community-maintained index rather than the game developer. The linked Oculus/Meta pages are developer-post sources. The scanner detects links only: each post must be reviewed before marking a Hero as obtainable by opening Soul Blocks or recording any drop chance. A first-detected date is not the same as a publication date.";
   root.append(note);
   $("scannerCheckedAt").textContent=feed.checked_at_utc?("Last successful scan: "+new Date(feed.checked_at_utc).toLocaleString()):"Scan time unavailable.";
  }catch(e){
