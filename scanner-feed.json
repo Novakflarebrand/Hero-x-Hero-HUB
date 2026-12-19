@@ -1,11 +1,23 @@
 {
   "source_name": "Quest Store DB developer-post index",
   "source_url": "https://queststoredb.com/game/hero-x-hero-25431670133092051/posts",
-  "status": "checked",
-  "checked_at_utc": "2026-12-18T14:57:04+00:00",
-  "post_count": 28,
-  "new_posts": [],
+  "status": "updated",
+  "checked_at_utc": "2026-12-19T14:44:41+00:00",
+  "post_count": 29,
+  "new_posts": [
+    {
+      "id": "1176379598470628",
+      "title": "🎄 CHRISTMAS EVENT & 8 NEW LIMITED-TIME HERO FORMS!",
+      "url": "https://www.oculus.com/experiences/quest/developer-post/1176379598470628/",
+      "first_seen_on": "2026-12-19"
+    }
+  ],
   "recent_posts": [
+    {
+      "id": "1176379598470628",
+      "title": "🎄 CHRISTMAS EVENT & 8 NEW LIMITED-TIME HERO FORMS!",
+      "url": "https://www.oculus.com/experiences/quest/developer-post/1176379598470628/"
+    },
     {
       "id": "1008484141920973",
       "title": "⚡ THUNDERLORD DESCENDS!",
@@ -40,11 +52,6 @@
       "id": "1602653137484991",
       "title": "👹 VESSEL HAS ARRIVED",
       "url": "https://www.oculus.com/experiences/quest/developer-post/1602653137484991/"
-    },
-    {
-      "id": "4215261118772271",
-      "title": "🎃 HALLOWEEN EVENT: PHASE 1 BEGINS",
-      "url": "https://www.oculus.com/experiences/quest/developer-post/4215261118772271/"
     }
   ],
   "note": "This feed detects developer announcements only. A new post must be reviewed to confirm whether it concerns Heroes obtainable by opening Soul Blocks, new Soul Blocks, or official drop chances. Unknown odds must remain unknown."
