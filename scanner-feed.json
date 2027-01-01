@@ -1,11 +1,23 @@
 {
   "source_name": "Quest Store DB developer-post index",
   "source_url": "https://queststoredb.com/game/hero-x-hero-25431670133092051/posts",
-  "status": "checked",
-  "checked_at_utc": "2026-12-31T15:01:27+00:00",
-  "post_count": 30,
-  "new_posts": [],
+  "status": "updated",
+  "checked_at_utc": "2027-01-01T14:58:53+00:00",
+  "post_count": 31,
+  "new_posts": [
+    {
+      "id": "29585959417735474",
+      "title": "# 🔥 THE AGE OF AWAKENING BEGINS!",
+      "url": "https://www.oculus.com/experiences/quest/developer-post/29585959417735474/",
+      "first_seen_on": "2027-01-01"
+    }
+  ],
   "recent_posts": [
+    {
+      "id": "29585959417735474",
+      "title": "# 🔥 THE AGE OF AWAKENING BEGINS!",
+      "url": "https://www.oculus.com/experiences/quest/developer-post/29585959417735474/"
+    },
     {
       "id": "1716875086757698",
       "title": "💀 DR.SKULL ARRIVES, CHRISTMAS EXP BOOST & MECHAMAN BUNDLES RETURN!",
@@ -40,11 +52,6 @@
       "id": "1648443286725850",
       "title": "👹 NEW BOSS: THE FALLEN HAS ARRIVED!",
       "url": "https://www.oculus.com/experiences/quest/developer-post/1648443286725850/"
-    },
-    {
-      "id": "1120617567225303",
-      "title": "🚀 NEW MAP DOJO TOWN & HALLOWEEN PHASE 3",
-      "url": "https://www.oculus.com/experiences/quest/developer-post/1120617567225303/"
     }
   ],
   "note": "This feed detects developer announcements only. A new post must be reviewed to confirm whether it concerns Heroes obtainable by opening Soul Blocks, new Soul Blocks, or official drop chances. Unknown odds must remain unknown."
